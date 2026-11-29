@@ -129,7 +129,7 @@ export function resetMouseEvents() {
 
 export function resetKeyboardEvents() {
     currentKeyboardEvents = {
-        keyHold(keys: Record<string, boolean>) {
+        keyHold(keys: Record<string, boolean | undefined>) {
 
         },
         keyDown(key: string) {

@@ -5,7 +5,9 @@ export interface MouseEvents {
     scroll(): void;
 }
 export interface KeyboardEvents {
-    keyPressses(e: Event): void;
+    keyHold(keys: Record<string, boolean | undefined>): void;
+    keyDown(key: string): void;
+    keyUp(key: string): void;
 }
 export interface ForeverEvent {
     run(): void;
@@ -15,6 +17,7 @@ export declare function isMouseDown(): boolean;
 export declare function initMouseEvents(canvas: HTMLCanvasElement): void;
 export declare function initKeyboardEvents(): void;
 export declare function mouseTasks(): void;
+export declare function keyboardTasks(): void;
 export declare function setMouseEvents(newMouseEvents: MouseEvents): void;
 export declare function setKeyboardEvents(newKeyboardEvents: KeyboardEvents): void;
 export declare function resetMouseEvents(): void;

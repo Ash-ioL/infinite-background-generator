@@ -123,8 +123,8 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (keys["a"]) mandelbrotVars.center[0]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
                 if (keys["s"]) mandelbrotVars.center[1]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
                 if (keys["d"]) mandelbrotVars.center[0]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (keys["e"]) mandelbrotVars.zoom *= 0.99;
-                if (keys["q"]) mandelbrotVars.zoom *= 1.01;
+                if (keys["e"]) mandelbrotVars.zoom *= 0.97;
+                if (keys["q"]) mandelbrotVars.zoom *= 1.03;
             },
             keyDown(key: string) {
             },
@@ -143,7 +143,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         seed = Math.floor(Math.random() * 1000);
         makeMaze();
         const newKeyboardEvents: KeyboardEvents = {
-            keyHold(keys: Record<string, boolean>) {
+            keyHold(keys: Record<string, boolean | undefined>) {
             },
             keyDown(key: string) {
                 if (key === "b") {

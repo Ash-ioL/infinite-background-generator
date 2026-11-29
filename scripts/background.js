@@ -80,19 +80,23 @@ export function initBackground(ctx, currentBackgroundMode) {
     }
     else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
         const newKeyboardEvents = {
-            keyPressses(e) {
-                if (e.key === "w")
+            keyHold(keys) {
+                if (keys["w"])
                     mandelbrotVars.center[1] -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "a")
+                if (keys["a"])
                     mandelbrotVars.center[0] -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "s")
+                if (keys["s"])
                     mandelbrotVars.center[1] += mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "d")
+                if (keys["d"])
                     mandelbrotVars.center[0] += mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "e")
-                    mandelbrotVars.zoom *= 0.99;
-                if (e.key === "q")
-                    mandelbrotVars.zoom *= 1.01;
+                if (keys["e"])
+                    mandelbrotVars.zoom *= 0.97;
+                if (keys["q"])
+                    mandelbrotVars.zoom *= 1.03;
+            },
+            keyDown(key) {
+            },
+            keyUp(key) {
             }
         };
         setKeyboardEvents(newKeyboardEvents);
@@ -108,34 +112,38 @@ export function initBackground(ctx, currentBackgroundMode) {
         seed = Math.floor(Math.random() * 1000);
         makeMaze();
         const newKeyboardEvents = {
-            keyPressses(e) {
-                if (e.key === "b") {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "b") {
                     clearVisited();
                     setMode("BFS");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("BFS");
                 }
-                else if (e.key === "d") {
+                else if (key === "d") {
                     clearVisited();
                     setMode("DFS");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("DFS");
                 }
-                else if (e.key === "1") {
+                else if (key === "1") {
                     clearVisited();
                     setMode("1-0");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("1-0");
                 }
-                else if (e.key === "r") {
+                else if (key === "r") {
                     clearVisited();
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
                 }
-            }
+            },
+            keyUp(key) {
+            },
         };
         setKeyboardEvents(newKeyboardEvents);
     }

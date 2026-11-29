@@ -6,18 +6,35 @@ let isLoading = false;
 // 3 live neighbors cause a new cell to be born
 // 4 r more neighbors = deadd
 // 128, 64, 32, 16, 8, 4, 2, 1
-let grid = [0, 0, 0, 0, 0, 0, 0, 0];
-let nextGrid = [0, 0, 0, 0, 0, 0, 0, 0];
 let prevTime = Date.now();
 let prevUpdates = 0;
 let updateStreak = 1;
-let interval = 50;
+let interval = 2;
+let n = 200;
+let maxUpdates = 100;
+let grid = Array(n).fill(0n);
+let nextGrid = Array(n).fill(0n);
+function randomBigIntFromRNG(n) {
+    let result = 0n;
+    let bitsRemaining = n;
+    while (bitsRemaining >= 32) {
+        const chunk = BigInt(Math.floor(RNG.getRandom() * 0x100000000));
+        result = (result << 32n) | chunk;
+        bitsRemaining -= 32;
+    }
+    if (bitsRemaining > 0) {
+        const chunk = BigInt(Math.floor(RNG.getRandom() * (2 ** bitsRemaining)));
+        result = (result << BigInt(bitsRemaining)) | chunk;
+    }
+    return result;
+}
 function initGrid() {
     for (let i = 0; i < grid.length; i++) {
-        grid[i] = Math.floor(RNG.getRandom() * 256); // & Math.floor(RNG.getRandom() * 256);
+        grid[i] = randomBigIntFromRNG(n);
     }
     clearNextGrid();
 }
+initGrid();
 // export function startLoading() {
 //     isLoading = true;
 //     loadingScreen.style.display = "";
@@ -30,7 +47,7 @@ function initGrid() {
 // }
 function clearNextGrid() {
     for (let i = 0; i < nextGrid.length; i++) {
-        nextGrid[i] = 0;
+        nextGrid[i] = 0n;
     }
 }
 function copyNextGrid() {
@@ -40,26 +57,26 @@ function copyNextGrid() {
 }
 function updateGrid() {
     clearNextGrid();
-    let i = 128;
+    let i = 2n ** (BigInt(n) - 1n);
     let updates = 0;
-    while (i > 0) {
+    while (i > 0n) {
         for (let j = 0; j < grid.length; j++) {
             let neighbors = 0;
             if (j > 0 && grid[j - 1] & i)
                 neighbors++;
             if (j < grid.length - 1 && grid[j + 1] & i)
                 neighbors++;
-            if (i < 128 && grid[j] & (i * 2))
+            if (i < 2n ** (BigInt(n) - 1n) && grid[j] & (i * 2n))
                 neighbors++;
-            if (i > 1 && grid[j] & (i / 2))
+            if (i > 1n && grid[j] & (i / 2n))
                 neighbors++;
-            if (i > 1 && j > 0 && grid[j - 1] & (i / 2))
+            if (i > 1n && j > 0 && grid[j - 1] & (i / 2n))
                 neighbors++;
-            if (i > 1 && j < grid.length - 1 && grid[j + 1] & (i / 2))
+            if (i > 1n && j < grid.length - 1 && grid[j + 1] & (i / 2n))
                 neighbors++;
-            if (i < 128 && j > 0 && grid[j - 1] & (i * 2))
+            if (i < 2n ** (BigInt(n) - 1n) && j > 0 && grid[j - 1] & (i * 2n))
                 neighbors++;
-            if (i < 128 && j < grid.length - 1 && grid[j + 1] & (i * 2))
+            if (i < 2n ** (BigInt(n) - 1n) && j < grid.length - 1 && grid[j + 1] & (i * 2n))
                 neighbors++;
             if (neighbors == 2 && grid[j] & i) {
                 nextGrid[j] |= i;
@@ -70,12 +87,12 @@ function updateGrid() {
                 updates += 1;
             }
         }
-        i /= 2;
+        i /= 2n;
     }
     copyNextGrid();
     if (updates == prevUpdates) {
         updateStreak++;
-        if (updateStreak > 10) {
+        if (updateStreak > maxUpdates) {
             initGrid();
             updateStreak = 1;
         }
@@ -100,13 +117,13 @@ export function drawGrid(canvas, ctx, primaryColor = "white", secondaryColor = "
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = secondaryColor;
     ctx.fillStyle = primaryColor;
-    ctx.lineWidth = 3;
-    let cellWidth = w / grid.length;
-    for (let i = 0; i < grid.length; i++) {
-        for (let j = 0; j < 8; j++) {
-            let mask = 2 ** j;
+    ctx.lineWidth = 30 / n;
+    let cellWidth = w / n;
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            let mask = 2n ** BigInt(j);
             ctx.strokeRect(i * cellWidth, j * cellWidth, cellWidth, cellWidth);
-            if (grid[i] & mask) {
+            if (BigInt(grid[i]) & mask) {
                 ctx.fillRect(i * cellWidth, j * cellWidth, cellWidth, cellWidth);
             }
         }
