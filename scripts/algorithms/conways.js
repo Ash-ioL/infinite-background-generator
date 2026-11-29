@@ -32,7 +32,7 @@ function randomBigIntFromRNG(n) {
 }
 function initGrid() {
     for (let i = 0; i < grid.length; i++) {
-        grid[i] = randomBigIntFromRNG(cols);
+        grid[i] = randomBigIntFromRNG(cols) & randomBigIntFromRNG(cols);
     }
     clearNextGrid();
 }
