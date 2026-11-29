@@ -10,8 +10,10 @@ let prevTime = Date.now();
 let prevUpdates = 0;
 let updateStreak = 1;
 let interval = 2;
-let n = 200;
+let n = 200; // rows
 let maxUpdates = 100;
+let blockSize = window.innerHeight / n;
+let cols = Math.floor(window.innerWidth / blockSize);
 let grid = Array(n).fill(0n);
 let nextGrid = Array(n).fill(0n);
 function randomBigIntFromRNG(n) {
@@ -30,7 +32,7 @@ function randomBigIntFromRNG(n) {
 }
 function initGrid() {
     for (let i = 0; i < grid.length; i++) {
-        grid[i] = randomBigIntFromRNG(n);
+        grid[i] = randomBigIntFromRNG(cols);
     }
     clearNextGrid();
 }
@@ -57,16 +59,17 @@ function copyNextGrid() {
 }
 function updateGrid() {
     clearNextGrid();
-    let i = 2n ** (BigInt(n) - 1n);
+    let i = 2n ** (BigInt(cols) - 1n);
     let updates = 0;
+    const maxBit = 1n << (BigInt(cols) - 1n);
     while (i > 0n) {
-        for (let j = 0; j < grid.length; j++) {
+        for (let j = 0; j < n; j++) {
             let neighbors = 0;
             if (j > 0 && grid[j - 1] & i)
                 neighbors++;
             if (j < grid.length - 1 && grid[j + 1] & i)
                 neighbors++;
-            if (i < 2n ** (BigInt(n) - 1n) && grid[j] & (i * 2n))
+            if (i < maxBit && grid[j] & (i * 2n))
                 neighbors++;
             if (i > 1n && grid[j] & (i / 2n))
                 neighbors++;
@@ -74,9 +77,9 @@ function updateGrid() {
                 neighbors++;
             if (i > 1n && j < grid.length - 1 && grid[j + 1] & (i / 2n))
                 neighbors++;
-            if (i < 2n ** (BigInt(n) - 1n) && j > 0 && grid[j - 1] & (i * 2n))
+            if (i < maxBit && j > 0 && grid[j - 1] & (i * 2n))
                 neighbors++;
-            if (i < 2n ** (BigInt(n) - 1n) && j < grid.length - 1 && grid[j + 1] & (i * 2n))
+            if (i < maxBit && j < grid.length - 1 && grid[j + 1] & (i * 2n))
                 neighbors++;
             if (neighbors == 2 && grid[j] & i) {
                 nextGrid[j] |= i;
@@ -113,18 +116,17 @@ export function updateGridIfTime() {
     }
 }
 export function drawGrid(canvas, ctx, primaryColor = "white", secondaryColor = "white") {
-    let w = Math.min(canvas.width, canvas.height);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = secondaryColor;
     ctx.fillStyle = primaryColor;
     ctx.lineWidth = 30 / n;
-    let cellWidth = w / n;
+    let cellWidth = window.innerHeight / n;
     for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n; j++) {
+        for (let j = 0; j < cols; j++) {
             let mask = 2n ** BigInt(j);
-            ctx.strokeRect(i * cellWidth, j * cellWidth, cellWidth, cellWidth);
+            ctx.strokeRect(j * cellWidth, i * cellWidth, cellWidth, cellWidth);
             if (BigInt(grid[i]) & mask) {
-                ctx.fillRect(i * cellWidth, j * cellWidth, cellWidth, cellWidth);
+                ctx.fillRect(j * cellWidth, i * cellWidth, cellWidth, cellWidth);
             }
         }
     }
