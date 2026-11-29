@@ -1,6 +1,8 @@
 // DFS Maze Generation
 
 import { Deque } from "../components/Deque.js";
+import { MaxHeap } from "../components/MaxHeap.js";
+import type { Key } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
 
 // Perfect Maze - Every point has exactly one path tha tcan be reached form any other point, no loops
@@ -13,19 +15,26 @@ import { MazeBox } from "../components/MazeBox.js";
 // backtrack if no univisited
 // repeat untill all cells are visited
 
-const grid: Array<Array<MazeBox>> = [];
-const visited: Array<Array<boolean>> = [];
-const pointers: Deque<number> = new Deque<number>();
 let mode = "DFS";
 
 let mazeSize = 50;
 let prevTime = -1;
 let interval = 2;
 
+const grid: Array<Array<MazeBox>> = [];
+const visited: Array<Array<boolean>> = [];
+const pointers: Deque<number> = new Deque<number>();
+
+const key: Key = {
+    get(num: number) {
+        return -1*((mazeSize - Math.floor(num / mazeSize)) + (mazeSize - Math.floor(num % mazeSize)));
+    }
+}
+const pQueue: MaxHeap = new MaxHeap(null, key);
+
 function expandIdx(i: number) {
     return [Math.floor(i / mazeSize), i % mazeSize];
 }
-
 
 function compressIdx(i: number, j: number) {
     return i * mazeSize + j;
@@ -58,6 +67,10 @@ function clearVisited() {
 function putInitPointer() {
     pointers.clear();
     pointers.push(0);
+
+    pQueue.clear();
+    pQueue.push(0);
+
     visited[0]![0]! = true;
 }
 
@@ -101,8 +114,14 @@ function dfs(i: number, j: number) {
 
 function findEnd(): boolean {
     console.log(visited);
-    if (pointers.isEmpty()) return true;
-    const idx = pointers.pop()!;
+    let idx: number;
+    if (mode != "A*") {
+        if (pointers.isEmpty()) return true;
+        idx = pointers.pop()!;
+    } else {
+        if (pQueue.size() === 0) return true;
+        idx = pQueue.pop()!;
+    }
     const [i, j] = expandIdx(idx);
     const directions = [
         [0, 1], 
@@ -135,6 +154,8 @@ function findEnd(): boolean {
                     } else {
                         pointers.pushleft(compressIdx(ni, nj));
                     }
+                } else if (mode === "A*") { 
+                    pQueue.push(compressIdx(ni, nj));
                 }
             }
         }

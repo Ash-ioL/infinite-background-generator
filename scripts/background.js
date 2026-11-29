@@ -117,27 +117,33 @@ export function initBackground(ctx, currentBackgroundMode) {
             keyDown(key) {
                 if (key === "b") {
                     clearVisited();
-                    setMode("BFS");
                     putInitPointer();
                     isTraversingMaze = true;
+                    setMode("BFS");
                     console.log("BFS");
                 }
                 else if (key === "d") {
                     clearVisited();
-                    setMode("DFS");
                     putInitPointer();
                     isTraversingMaze = true;
+                    setMode("DFS");
                     console.log("DFS");
                 }
                 else if (key === "1") {
                     clearVisited();
-                    setMode("1-0");
                     putInitPointer();
                     isTraversingMaze = true;
+                    setMode("1-0");
                     console.log("1-0");
                 }
-                else if (key === "r") {
+                else if (key === "a") {
                     clearVisited();
+                    putInitPointer();
+                    isTraversingMaze = true;
+                    setMode("A*");
+                    console.log("A*");
+                }
+                else if (key === "r") {
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
                 }
