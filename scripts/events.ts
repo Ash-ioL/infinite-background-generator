@@ -1,3 +1,5 @@
+let keys: Record<string, boolean> = {};
+
 export interface MouseEvents {
     click(): void;
     move(): void;
@@ -6,7 +8,9 @@ export interface MouseEvents {
 }
 
 export interface KeyboardEvents {
-    keyPressses(e: Event): void;
+    keyHold(keys: Record<string, boolean | undefined>): void;
+    keyDown(key: string): void;
+    keyUp(key: string): void;
 }
 
 export interface ForeverEvent {
@@ -29,9 +33,11 @@ let currentMouseEvents: MouseEvents = {
 }
 
 let currentKeyboardEvents: KeyboardEvents = {
-    keyPressses(e: Event) {
+    keyHold(keys: Record<string, boolean | undefined>) {
 
-    }
+    },
+    keyDown(key: string) {},
+    keyUp(key: string) {},
 }
 
 let currentForeverEvent: ForeverEvent = {
@@ -70,7 +76,12 @@ export function initMouseEvents(canvas: HTMLCanvasElement) {
 
 export function initKeyboardEvents() {
     window.addEventListener("keydown", (e) => {
-        currentKeyboardEvents.keyPressses(e);
+        keys[e.key] = true;
+        currentKeyboardEvents.keyDown(e.key);
+    });
+    window.addEventListener("keyup", (e) => {
+        keys[e.key] = false;
+        currentKeyboardEvents.keyUp(e.key);
     });
 }
 
@@ -87,6 +98,10 @@ function recordWheel() {
     })
 }
 
+
+export function keyboardTasks() {
+    currentKeyboardEvents.keyHold(keys);
+}
 
 export function setMouseEvents(newMouseEvents: MouseEvents) {
     currentMouseEvents = newMouseEvents;
@@ -114,8 +129,14 @@ export function resetMouseEvents() {
 
 export function resetKeyboardEvents() {
     currentKeyboardEvents = {
-        keyPressses(e) {
-            
+        keyHold(keys: Record<string, boolean>) {
+
+        },
+        keyDown(key: string) {
+
+        },
+        keyUp(key: string) {
+
         },
     }
 }

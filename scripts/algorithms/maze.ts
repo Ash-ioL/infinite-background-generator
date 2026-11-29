@@ -129,6 +129,12 @@ function findEnd(): boolean {
                     pointers.push(compressIdx(ni, nj));
                 } else if (mode === "BFS") {
                     pointers.pushleft(compressIdx(ni, nj));
+                } else if (mode === "1-0") {
+                    if (di === 1 || dj === 1) {
+                        pointers.push(compressIdx(ni, nj));
+                    } else {
+                        pointers.pushleft(compressIdx(ni, nj));
+                    }
                 }
             }
         }

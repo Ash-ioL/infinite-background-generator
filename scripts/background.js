@@ -116,14 +116,21 @@ export function initBackground(ctx, currentBackgroundMode) {
                     isTraversingMaze = true;
                     console.log("BFS");
                 }
-                if (e.key === "d") {
+                else if (e.key === "d") {
                     clearVisited();
                     setMode("DFS");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("DFS");
                 }
-                if (e.key === "r") {
+                else if (e.key === "1") {
+                    clearVisited();
+                    setMode("1-0");
+                    putInitPointer();
+                    isTraversingMaze = true;
+                    console.log("1-0");
+                }
+                else if (e.key === "r") {
                     clearVisited();
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
@@ -190,7 +197,7 @@ export function drawBackground(canvas, ctx, currentBackgroundMode) {
         drawMap(perlinGrid);
     }
     else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
-        ctx.putImageData(requestFrame(), 0, 0);
+        ctx.putImageData(requestFrame(mandelbrotVars), 0, 0);
     }
     else if (currentBackgroundMode === BackgroundMode.Bridson) {
         drawPoints(bridsonPoints, 1, getPrimaryColor());

@@ -118,13 +118,17 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
     } else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
 
         const newKeyboardEvents: KeyboardEvents = {
-            keyPressses(e: KeyboardEvent) {
-                if (e.key === "w") mandelbrotVars.center[1]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom; 
-                if (e.key === "a") mandelbrotVars.center[0]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "s") mandelbrotVars.center[1]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "d") mandelbrotVars.center[0]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
-                if (e.key === "e") mandelbrotVars.zoom *= 0.99;
-                if (e.key === "q") mandelbrotVars.zoom *= 1.01;
+            keyHold(keys: Record<string, boolean>) {
+                if (keys["w"]) mandelbrotVars.center[1]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
+                if (keys["a"]) mandelbrotVars.center[0]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
+                if (keys["s"]) mandelbrotVars.center[1]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
+                if (keys["d"]) mandelbrotVars.center[0]! += mandelbrotVars.stepSize * mandelbrotVars.zoom;
+                if (keys["e"]) mandelbrotVars.zoom *= 0.99;
+                if (keys["q"]) mandelbrotVars.zoom *= 1.01;
+            },
+            keyDown(key: string) {
+            },
+            keyUp(key: string) {
             }
         }
         setKeyboardEvents(
@@ -139,27 +143,35 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         seed = Math.floor(Math.random() * 1000);
         makeMaze();
         const newKeyboardEvents: KeyboardEvents = {
-            keyPressses(e: KeyboardEvent) {
-                if (e.key === "b") {
+            keyHold(keys: Record<string, boolean>) {
+            },
+            keyDown(key: string) {
+                if (key === "b") {
                     clearVisited();
                     setMode("BFS");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("BFS");
-                }
-                if (e.key === "d") {
+                } else if (key === "d") {
                     clearVisited();
                     setMode("DFS");
                     putInitPointer();
                     isTraversingMaze = true;
                     console.log("DFS");
-                }
-                if (e.key === "r"){
+                } else if (key === "1") {
+                    clearVisited();
+                    setMode("1-0");
+                    putInitPointer();
+                    isTraversingMaze = true;
+                    console.log("1-0");
+                } else if (key === "r"){
                     clearVisited();
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
                 }
-            }
+            },
+            keyUp(key: string) {
+            },
         }
         setKeyboardEvents(
             newKeyboardEvents
@@ -210,7 +222,7 @@ export function drawBackground(canvas: HTMLCanvasElement, ctx: CanvasRenderingCo
     } else if (currentBackgroundMode === BackgroundMode.Map) {
         drawMap(perlinGrid);
     } else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
-        ctx.putImageData(requestFrame(), 0, 0);
+        ctx.putImageData(requestFrame(mandelbrotVars), 0, 0);
     } else if (currentBackgroundMode === BackgroundMode.Bridson) {
         drawPoints(bridsonPoints, 1, getPrimaryColor());
     } else if (currentBackgroundMode === BackgroundMode.Conways) {
