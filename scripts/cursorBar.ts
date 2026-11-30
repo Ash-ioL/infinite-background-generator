@@ -46,11 +46,11 @@ function adjustPosition(x?: number, y?: number): void {
     }
 
     if (x! < 0) x = 0;
-    if (x! > window.innerWidth - width) {
+    else if (x! > window.innerWidth - width) {
         x! = window.innerWidth - width;
     }
     if (y! < 0) y = 0;
-    if (y! > window.innerHeight - height) {
+    else if (y! > window.innerHeight - height) {
         y = window.innerHeight - height;
     }
 
@@ -63,5 +63,7 @@ export function cursorMover() {
         let newX = MouseUtil.x()! + offset[0]!;
         let newY = MouseUtil.y()! + offset[1]!;
         adjustPosition(newX, newY);
+    } else {
+        adjustPosition();
     }
 }

@@ -21,6 +21,9 @@ let primaryColor: HTMLInputElement = document.getElementById("primary-color") as
 let secondaryColor: HTMLInputElement = document.getElementById("secondary-color") as HTMLInputElement;
 let backgroundColor: HTMLInputElement = document.getElementById("background-color") as HTMLInputElement;
 
+let paintbrushPrimary: HTMLInputElement = document.getElementById("paintbrush-primary") as HTMLInputElement;
+let paintbrushSecondary: HTMLInputElement = document.getElementById("paintbrush-secondary") as HTMLInputElement;
+
 (cursorRadios[0] as HTMLInputElement)!.checked = true;
 (backgroundRadios[0] as HTMLInputElement)!.checked = true;
 
@@ -140,6 +143,14 @@ export function getSecondaryColor() {
 
 export function getBackgroundColor() {
     return (backgroundColor! as HTMLInputElement).value;
+}
+
+export function getPaintbrushPrimaryColor() {
+    return (paintbrushPrimary! as HTMLInputElement).value;
+}
+
+export function getPaintbrushSecondaryColor() {
+    return (paintbrushSecondary! as HTMLInputElement).value;
 }
 
 export function resetBackgroundAndCursor(newBackgroundMode: BackgroundMode, newCursorMode: CursorMode) {

@@ -56,5 +56,8 @@ export function cursorMover() {
         let newY = MouseUtil.y() + offset[1];
         adjustPosition(newX, newY);
     }
+    else {
+        adjustPosition();
+    }
 }
 //# sourceMappingURL=cursorBar.js.map
