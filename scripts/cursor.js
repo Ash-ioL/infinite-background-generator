@@ -52,9 +52,8 @@ export function initCursor(ctx, currentCursorMode) {
         const newForeverEvent = {
             run() {
                 let maxRad = 500;
-                let minRad = 10;
-                let diff = maxRad - minRad;
-                let startRad = 100;
+                let startRad = 10;
+                let diff = maxRad - startRad;
                 let scrollScale = 1000;
                 let dScroll = scrollY - cursorModeVars.prevScroll;
                 if (dScroll > scrollScale) {
@@ -66,7 +65,8 @@ export function initCursor(ctx, currentCursorMode) {
                     dScroll = -scrollScale;
                 }
                 dScroll /= scrollScale;
-                let rad = startRad + (diff / 2) * dScroll;
+                dScroll = Math.max(0, dScroll);
+                let rad = startRad + diff * dScroll;
                 if (MouseUtil.x() !== undefined && MouseUtil.y() !== undefined) {
                     cursorManager.clearAll();
                     const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, rad, 0, false);

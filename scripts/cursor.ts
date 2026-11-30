@@ -62,9 +62,8 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
         const newForeverEvent: ForeverEvent = {
             run() {
                 let maxRad: number = 500;
-                let minRad: number = 10;
-                let diff: number = maxRad - minRad;
-                let startRad = 100;
+                let startRad = 10;
+                let diff: number = maxRad - startRad;
                 let scrollScale = 1000;
 
                 let dScroll = scrollY - cursorModeVars.prevScroll;
@@ -78,7 +77,8 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
                 }
 
                 dScroll /= scrollScale;
-                let rad = startRad + (diff / 2)*dScroll;
+                dScroll = Math.max(0, dScroll);
+                let rad = startRad + diff*dScroll;
 
                 if (MouseUtil.x() !== undefined && MouseUtil.y() !== undefined) {
                     cursorManager.clearAll();   
