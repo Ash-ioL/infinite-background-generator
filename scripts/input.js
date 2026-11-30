@@ -16,6 +16,8 @@ let backgroundRadios = Array.from(document.getElementById("background-radios").q
 let primaryColor = document.getElementById("primary-color");
 let secondaryColor = document.getElementById("secondary-color");
 let backgroundColor = document.getElementById("background-color");
+let paintbrushPrimary = document.getElementById("paintbrush-primary");
+let paintbrushSecondary = document.getElementById("paintbrush-secondary");
 cursorRadios[0].checked = true;
 backgroundRadios[0].checked = true;
 cursorRadios.forEach(radio => {
@@ -146,6 +148,12 @@ export function getSecondaryColor() {
 }
 export function getBackgroundColor() {
     return backgroundColor.value;
+}
+export function getPaintbrushPrimaryColor() {
+    return paintbrushPrimary.value;
+}
+export function getPaintbrushSecondaryColor() {
+    return paintbrushSecondary.value;
 }
 export function resetBackgroundAndCursor(newBackgroundMode, newCursorMode) {
     DrawUtil.clearScreen(ctx);

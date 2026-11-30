@@ -39,12 +39,12 @@ function adjustPosition(x, y) {
     }
     if (x < 0)
         x = 0;
-    if (x > window.innerWidth - width) {
+    else if (x > window.innerWidth - width) {
         x = window.innerWidth - width;
     }
     if (y < 0)
         y = 0;
-    if (y > window.innerHeight - height) {
+    else if (y > window.innerHeight - height) {
         y = window.innerHeight - height;
     }
     cursorContainer.style.left = `${x}px`;
@@ -55,9 +55,11 @@ export function cursorMover() {
         let newX = MouseUtil.x() + offset[0];
         let newY = MouseUtil.y() + offset[1];
         adjustPosition(newX, newY);
+        icon.style.cursor = "grabbing";
     }
     else {
         adjustPosition();
+        icon.style.cursor = "grab";
     }
 }
 //# sourceMappingURL=cursorBar.js.map

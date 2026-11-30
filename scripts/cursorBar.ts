@@ -63,7 +63,9 @@ export function cursorMover() {
         let newX = MouseUtil.x()! + offset[0]!;
         let newY = MouseUtil.y()! + offset[1]!;
         adjustPosition(newX, newY);
+        icon.style.cursor = "grabbing";
     } else {
         adjustPosition();
+        icon.style.cursor = "grab";
     }
 }
