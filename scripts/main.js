@@ -5,6 +5,7 @@ import { initMouseEvents, mouseTasks, keyboardTasks, resetForeverEvent, resetKey
 import { readBackground, readCursor, resetBackgroundAndCursor } from "./input.js";
 import { setMainLoop } from "./taskScheduler.js";
 import { DrawUtil } from "./util.js";
+import { cursorMover } from "./cursorBar.js";
 export const canvas = document.getElementById("whiteboard");
 export const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
@@ -78,6 +79,7 @@ let newLoop = {
     after() {
         mouseTasks();
         keyboardTasks();
+        cursorMover();
     },
 };
 setMainLoop(newLoop);

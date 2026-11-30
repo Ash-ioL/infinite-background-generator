@@ -8,6 +8,38 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="cursor-options">
+        <svg id="pencil-icon" width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M94.0749 226.479L213.576 106.978L606.727 500.129L487.226 619.63L94.0749 226.479Z" fill="white"/>
+        <path d="M649.161 661.161L487.303 618.536L606.536 499.303L649.161 661.161Z" fill="white"/>
+        </svg>
+        <div id="expanded-cursor-options">
+            <div id="pencils">
+                <div class="cursor-option" data-cursor="none">None</div>
+                <div class="cursor-option" data-cursor="random">Random</div>
+                <div class="cursor-option" data-cursor="click-dots">Click Circles</div>
+                <div class="cursor-option" data-cursor="hold-dots">Hold Circles</div>
+                <div class="cursor-option" data-cursor="flashlight">Flashlight</div>
+                <div class="cursor-option" data-cursor="expel">Expel</div>
+                <div class="cursor-option" data-cursor="slow-drift">Slow Drift</div>
+                <div class="cursor-option" data-cursor="constellations">Constellations</div>
+            </div>
+            <div id="pencil-colors">
+                <div class="color-option" data-color-type="primary">
+                    <label for="primary-color">Primary</label>
+                    <input type="color" id="primary-color" name="primary-color" value="#2F00FF">
+                </div>
+                <div class="color-option" data-color-type="secondary">
+                    <label for="secondary-color">Secondary</label>
+                    <input type="color" id="secondary-color" name="secondary-color" value="#ffffff">
+                </div>
+                <div class="color-option" data-color-type="background">
+                    <label for="background-color">Background</label>
+                    <input type="color" id="background-color" name="background-color" value="#000000">
+                </div>
+            </div>
+        </div>
+    </div>
     <canvas id="whiteboard"></canvas>
     <div id="side-panel">
         <div id="arrow"></div>
@@ -145,5 +177,6 @@
     <script type="module" src="./scripts/main.js"></script>
     <script type="module" src="./scripts/input.js"></script>
     <script type="module" src="./scripts/search.js"></script>
+    <script type="module" src="./scripts/cursorBar.js"></script>
 </body>
 </html>
