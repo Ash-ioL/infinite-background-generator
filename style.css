@@ -240,7 +240,6 @@ div.radio-group div.selections {
 }
 
 #loading-background {
-    /* display: none; */
     position: fixed;
     top: 0;
     left: 0;
@@ -252,8 +251,22 @@ div.radio-group div.selections {
 
 #cursor-options {
     position: fixed;
-    height: auto;
+    height: 3rem;
     z-index: 100000000;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    align-items: center;
+    background-color: rgb(36, 36, 126);
+    border-radius: 1000000px;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    transition: gap 0.4s ease, padding 0.4s ease;
+
+    &.open {
+        gap: 1rem;
+        padding-right: 2rem;
+    }
 
     & #pencil-icon {
         width: 3rem;
@@ -262,7 +275,8 @@ div.radio-group div.selections {
         background-color: rgb(36, 36, 126);
         aspect-ratio: 1 / 1;
         border-radius: 1000000px;
-        transition: transform 0.5s ease;
+        flex-shrink: 0;
+        transition: transform 0.5s ease, background-color 0.2s ease;
     }
 
     & #pencil-icon:hover {
@@ -272,26 +286,34 @@ div.radio-group div.selections {
 
     &.open #pencil-icon {
         transform: rotateZ(90deg);
-        
+    }
+
+    & #expanded-cursor-options {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: 100%;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap; 
+        pointer-events: none; 
+        transition: max-width 0.4s ease, opacity 0.3s ease;
+
+        & #pencils {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+        }
+        & #pencil-colors {
+            display: flex;
+            flex-direction: row;
+        }
     }
 
     &.open #expanded-cursor-options {
-        display: flex;
-        background-color: rgb(36, 36, 126);
-    }
-    
-
-    & #expanded-cursor-options {
-        display: none;
-        position: relative;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        & #pencils {
-
-        }
-        & #pencil-colors {
-
-        }
+        max-width: 70rem;
+        opacity: 1;
+        pointer-events: auto;
     }
 }
