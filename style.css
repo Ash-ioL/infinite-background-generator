@@ -258,7 +258,7 @@ div.radio-group div.selections {
     flex-direction: row;
     gap: 0;
     align-items: center;
-    background-color: rgb(36, 36, 126);
+    background-color: #7d7b76;
     border-radius: 1000000px;
     padding: 0.5rem 0;
     overflow: hidden;
@@ -273,7 +273,7 @@ div.radio-group div.selections {
         width: 3rem;
         padding: 0.5rem;
         height: auto;
-        background-color: rgb(36, 36, 126);
+        background-color: transparent;
         aspect-ratio: 1 / 1;
         border-radius: 1000000px;
         flex-shrink: 0;
@@ -281,7 +281,7 @@ div.radio-group div.selections {
     }
 
     & #pencil-icon:hover {
-        background-color: rgb(65, 65, 117);
+        background-color: rgb(87, 87, 87);
         cursor: grab;
     }
 
