@@ -1,9 +1,11 @@
 import { MouseUtil } from "./util.js";
 
 let cursorContainer: HTMLDivElement = document.getElementById("cursor-options") as HTMLDivElement;
+let options: HTMLElement = document.getElementById("expanded-cursor-options") as HTMLElement;
 let icon: HTMLElement = document.getElementById("pencil-icon") as HTMLElement;
 let isHeld: boolean = false;
 let offset: number[] = [0, 0];
+let prevTime = -1;
 
 
 icon.addEventListener("pointerdown", () => {
@@ -11,24 +13,34 @@ icon.addEventListener("pointerdown", () => {
     isHeld = true;
     offset[0] = rect.left - MouseUtil.x()!;
     offset[1] = rect.top - MouseUtil.y()!;
+    prevTime = Date.now();
 });
+
+function clickOff() {
+    isHeld = false;
+    let elapsed = Date.now() - prevTime;
+    if (elapsed < 200) {
+        cursorContainer.classList.toggle("open");
+        adjustPosition();
+    }
+}
 
 window.addEventListener("pointerup", () => {
-    isHeld = false;
+    clickOff();
 });
 window.addEventListener("pointerleave", () => {
-    isHeld = false;
+    clickOff();
 });
 window.addEventListener("pointercancel", () => {
-    isHeld = false;
+    clickOff();
 });
 
-function adjustPosition(x?: number, y?: number): [number, number] {
+function adjustPosition(x?: number, y?: number): void {
     let rect = cursorContainer.getBoundingClientRect();
     let width = rect.width;
     let height = rect.height;
 
-    if (x === null || y === null) {
+    if (x === undefined || y === undefined) {
         x = rect.left;
         y = rect.top;
     }
@@ -42,21 +54,14 @@ function adjustPosition(x?: number, y?: number): [number, number] {
         y = window.innerHeight - height;
     }
 
-    return [x!, y!];
+    cursorContainer.style.left = `${x}px`;
+    cursorContainer.style.top = `${y}px`;
 }
 
 export function cursorMover() {
     if (isHeld) {
         let newX = MouseUtil.x()! + offset[0]!;
         let newY = MouseUtil.y()! + offset[1]!;
-        [newX, newY] = adjustPosition(newX, newY);
-        cursorContainer.style.left = `${newX}px`;
-        cursorContainer.style.top = `${newY}px`;
-    } else {
-        let newX, newY;
-        [newX, newY] = adjustPosition();
-        cursorContainer.style.left = `${newX}px`;
-        cursorContainer.style.top = `${newY}px`
+        adjustPosition(newX, newY);
     }
-    console.log(isHeld);
 }

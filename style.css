@@ -23,7 +23,7 @@ body {
     height: 100dvh;
     font-family: 'Inter', Arial, sans-serif;
     color: white;
-    z-index: 1;
+    z-index: 100009090909;
     display: flex;
     flex-direction: row;
     gap: 1vw;
@@ -34,6 +34,10 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     box-sizing: border-box;
+}
+
+#side-panel * {
+    user-select: none;
 }
 
 #arrow {
@@ -266,9 +270,14 @@ div.radio-group div.selections {
         cursor: grab;
     }
 
-    & #pencil-icon.open {
+    &.open #pencil-icon {
         transform: rotateZ(90deg);
         
+    }
+
+    &.open #expanded-cursor-options {
+        display: flex;
+        background-color: rgb(36, 36, 126);
     }
     
 
