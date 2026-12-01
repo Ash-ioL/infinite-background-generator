@@ -36,16 +36,8 @@ export function readCursor() {
     if (curVal === "none") {
         // Nothing
     }
-    else if (curVal === "random") {
-        const enumValues = Object.values(CursorMode);
-        const randomIndex = Math.floor(Math.random() * enumValues.length);
-        newCursorMode = enumValues[randomIndex];
-    }
-    else if (curVal === "click-dots") {
+    else if (curVal === "paintbrush") {
         newCursorMode = CursorMode.ClickDots;
-    }
-    else if (curVal === "hold-dots") {
-        newCursorMode = CursorMode.HoldDots;
     }
     else if (curVal === "flashlight") {
         newCursorMode = CursorMode.Flashlight;

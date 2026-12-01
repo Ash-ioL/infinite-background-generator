@@ -159,4 +159,37 @@ Simply open the website and mess around with the settings panel to the right. Tr
 
 <img width="1470" height="918" alt="image" src="https://github.com/user-attachments/assets/4fd35f3a-39b0-4169-88ec-810ee79da583" />
 
-dev note: To Do: Add 1-0 BFS, make conways size expandable, maybe clickable and runnable, add instrucitons for each mode. address lag.
+### W6: "Algorithmic Generation Playground 3"
+
+**Demo Link:** [ash-iol.github.io/infinite-background-generator/versions/w5](https://ash-iol.github.io/infinite-background-generator/versions/w5)
+
+**Update overview:**
+
+This update revamps the cursor selection system and moves it to a bar that can be dragged around the screen rather than a "cursor modes" in the side panel. Additionally, it improves Conway's Game of Life by displaying a much more elaborate and larger scale grid. And it also introduces 1-0 BFS and A* algorithms to the maze background.
+
+**How to test:**
+
+Simply open the website and mess around with the settings panel to the right, and the cursor options panel in the top left corner. Try different configurations of cursor settings and background settings! To test what this specific update adds: try dragging around and messing with the cursor bar, try the new expanded conway's game of life background, and try the "Perfect Maze" background, here are the controls: a = A*, b = BFS, d = DFS, 1 = 1-0 VFS, and r = reset. Sorry I didn't get a chance to add a instructions or controls inside the app this week but next week I'll do my best to add it.
+
+**What works:**
+
+- You can select backgrounds
+- You can select cursors
+- Special events for different cursors (like when click, when held down, when scroll)
+- (Scrolling with the flashlight lets you control its size)
+- Mandelbrot set allows pannigng and zooming with wasdqe
+- Responsive and clean control panel
+- Maze allows A*, BFS, DFS, and 1-0 BFS with a, b, d, 1.
+
+**New changes from previous week:**
+
+- Conways Game of Life Grid now fills up the entire screen and can get much larger rather than being restricted to an 8by8 square, it still uses blazing fast bitmasks to simulate it
+- Added my own implementation of a MaxHeap data structure
+- Designed all the assets used in the cursor bar
+- Added a A* algorithm and a 1-0 BFS algorithm as additions to the maze background
+- Made sure the cursor options bar can be fluidly dragged around the screen while staying in bounds when expanding
+- Added a modern and responsive cursor options bar
+- Fixed minor bugs with the flashlight size restrictions
+
+**Examples:**
+

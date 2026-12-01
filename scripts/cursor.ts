@@ -3,7 +3,7 @@ import { ColorUtil, DrawUtil, RandomUtil, MouseUtil} from "./util.js";
 import { setForeverEvent, setMouseEvents, resetForeverEvent, resetMouseEvents, isMouseDown, resetKeyboardEvents } from "./events.js";
 import { scrollY } from "./events.js";
 import type { ForeverEvent, MouseEvents } from "./events.js";
-import { getColor, getPrimaryColor, getSecondaryColor } from "./input.js";
+import { getColor, getPaintbrushPrimaryColor, getPaintbrushSecondaryColor, getPrimaryColor, getSecondaryColor } from "./input.js";
 import Particle from "./components/Particle.js";
 import ParticleManager from "./components/ParticleManager.js";
 
@@ -156,11 +156,11 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 export function drawCursor() {
     if (currentCursorMode == CursorMode.Constellations) {
         cursorManager.drawAllLines(getSecondaryColor());
-        cursorManager.drawAll(getPrimaryColor(), getSecondaryColor());
+        cursorManager.drawAll(getPaintbrushPrimaryColor(), getPaintbrushSecondaryColor());
     } else if (currentCursorMode == CursorMode.Flashlight) {
-        cursorManager.drawAll(getSecondaryColor() + "80", null);  
+        cursorManager.drawAll(getPaintbrushPrimaryColor() + "80", null);  
     } else {
-        cursorManager.drawAll(getPrimaryColor());
+        cursorManager.drawAll(getPaintbrushPrimaryColor());
     }
 }
 
