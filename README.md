@@ -193,3 +193,4 @@ Simply open the website and mess around with the settings panel to the right, an
 
 **Examples:**
 
+<img width="1466" height="906" alt="image" src="https://github.com/user-attachments/assets/e9843268-5ea6-4c91-a3f7-9d6edf37bf43" />
