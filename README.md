@@ -164,7 +164,7 @@ Simply open the website and mess around with the settings panel to the right. Tr
 
 ### W6: "Algorithmic Generation Playground 3"
 
-**Demo Link:** [ash-iol.github.io/infinite-background-generator/versions/w5](https://ash-iol.github.io/infinite-background-generator/versions/w6)
+**Demo Link:** [ash-iol.github.io/infinite-background-generator/versions/w6](https://ash-iol.github.io/infinite-background-generator/versions/w6)
 
 **Update overview:**
 
@@ -196,3 +196,4 @@ Simply open the website and mess around with the settings panel to the right, an
 
 **Examples:**
 
+<img width="1466" height="906" alt="image" src="https://github.com/user-attachments/assets/e9843268-5ea6-4c91-a3f7-9d6edf37bf43" />
