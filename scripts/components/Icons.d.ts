@@ -1,6 +1,8 @@
+import type { Supplier } from "./Supplier.js";
 export declare class Icons {
     static metricContainer: HTMLDivElement;
     static controlsContainer: HTMLDivElement;
+    static metricList: Array<Metric<any>>;
     static getA(): string;
     static getW(): string;
     static getS(): string;
@@ -10,11 +12,21 @@ export declare class Icons {
     static getScroll(): string;
     static getE(): string;
     static getQ(): string;
+    static getR(): string;
     static getControl(icon: string, action: string): HTMLDivElement;
-    static getMetric(key: string, value: string): HTMLDivElement;
+    static addMetric(key: string, value: Supplier<string>): HTMLDivElement;
     static clearControls(): void;
     static clearMetrics(): void;
     static addControl(div: HTMLDivElement): void;
-    static addMetric(div: HTMLDivElement): void;
+    static updateMetrics(): void;
 }
+declare class Metric<T> {
+    val: Supplier<T>;
+    div: HTMLDivElement;
+    keyDiv: HTMLDivElement;
+    valDiv: HTMLDivElement;
+    constructor(val: Supplier<T>, div: HTMLDivElement);
+    update(): void;
+}
+export {};
 //# sourceMappingURL=Icons.d.ts.map

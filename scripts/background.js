@@ -8,7 +8,7 @@ import { RNG } from "./util.js";
 import { setKeyboardEvents } from "./events.js";
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
-import { drawGrid, updateGridIfTime } from "./algorithms/conways.js";
+import { drawGrid, updateGridIfTime, initGrid } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 let numCircles = 50;
@@ -24,60 +24,238 @@ let mandelbrotVars = {
 let bridsonPoints = [];
 let maze = [];
 let isTraversingMaze = false;
+let octaves = 4;
+function setSeed() {
+    seed = Math.floor(Math.random() * 1000);
+    RNG.setSeed(seed);
+}
+function initParticleCollisions() {
+    backgroundManager.clearAll();
+    for (let i = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-25, 25), RandomUtil.randInt(-25, 25), Math.floor(Math.random() * 5 + 15), 0, true);
+        backgroundManager.add(particle);
+    }
+}
+function initRandomDots() {
+    backgroundManager.clearAll();
+    for (let i = 0; i < numCircles; i++) {
+        for (let i = 0; i < numCircles; i++) {
+            const coords = RandomUtil.windowPosition();
+            let particle = new Particle(ctx, coords[0], coords[1], 0, 0, Math.floor(Math.random() * 10 + 5), 0, false);
+            backgroundManager.add(particle);
+        }
+    }
+}
+function initParticles() {
+    backgroundManager.clearAll();
+    for (let i = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-10, 10), RandomUtil.randInt(-10, 10), Math.floor(Math.random() * 10 + 5), 0, true);
+        backgroundManager.add(particle);
+    }
+}
+function initShimmeringStars() {
+    backgroundManager.clearAll();
+    for (let i = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-0.1, 0.1), RandomUtil.randInt(-0.1, 0.1), Math.floor(Math.random() * 3 + 2), 0, true, RandomUtil.randInt(1, 5) / 100, Math.random() * Math.PI * 2);
+        backgroundManager.add(particle);
+    }
+}
+function initConstellations() {
+    backgroundManager.clearAll();
+    for (let i = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-10, 10), RandomUtil.randInt(-10, 10), Math.floor(Math.random() * 10 + 5), 0, true);
+        backgroundManager.add(particle);
+    }
+}
 export function initBackground(ctx, currentBackgroundMode) {
     backgroundManager.clearAll();
+    Icons.clearControls();
+    Icons.clearMetrics();
+    octaves = 4;
+    setSeed();
     if (currentBackgroundMode === BackgroundMode.RandomDots) {
-        for (let i = 0; i < numCircles; i++) {
-            for (let i = 0; i < numCircles; i++) {
-                const coords = RandomUtil.windowPosition();
-                let particle = new Particle(ctx, coords[0], coords[1], 0, 0, Math.floor(Math.random() * 10 + 5), 0, false);
-                backgroundManager.add(particle);
+        initRandomDots();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initRandomDots();
+                }
+            },
+            keyUp(key) {
             }
-        }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.Particles) {
-        for (let i = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-10, 10), RandomUtil.randInt(-10, 10), Math.floor(Math.random() * 10 + 5), 0, true);
-            backgroundManager.add(particle);
-        }
+        initParticles();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initParticles();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.RandomConstellations) {
-        for (let i = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-10, 10), RandomUtil.randInt(-10, 10), Math.floor(Math.random() * 10 + 5), 0, true);
-            backgroundManager.add(particle);
-        }
+        initConstellations();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initConstellations();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.ShimmeringStars) {
-        for (let i = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-0.1, 0.1), RandomUtil.randInt(-0.1, 0.1), Math.floor(Math.random() * 3 + 2), 0, true, RandomUtil.randInt(1, 5) / 100, Math.random() * Math.PI * 2);
-            backgroundManager.add(particle);
-        }
+        initShimmeringStars();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initShimmeringStars();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.ParticleCollisions) {
-        for (let i = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle = new Particle(ctx, coords[0], coords[1], RandomUtil.randInt(-25, 25), RandomUtil.randInt(-25, 25), Math.floor(Math.random() * 5 + 15), 0, true);
-            backgroundManager.add(particle);
-        }
+        initParticleCollisions();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initParticleCollisions();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.BFSIslands) {
-        seed = Math.floor(Math.random() * 1000);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
-        seed = Math.floor(Math.random() * 1000);
-        RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Octaves", () => 4 + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
+        Icons.addControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    perlinGrid = getPerlinGrid(octaves);
+                }
+                else if (key === "e") {
+                    octaves += 1;
+                    octaves = Math.min(10, octaves);
+                }
+                else if (key === "q") {
+                    octaves -= 1;
+                    octaves = Math.max(1, octaves);
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.CaveCarving) {
-        seed = Math.floor(Math.random() * 1000);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.Map) {
-        seed = Math.floor(Math.random() * 1000);
         RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
+        Icons.addControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    perlinGrid = getPerlinGrid(octaves);
+                }
+                else if (key === "e") {
+                    octaves += 1;
+                    octaves = Math.min(10, octaves);
+                }
+                else if (key === "q") {
+                    octaves -= 1;
+                    octaves = Math.max(1, octaves);
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
         const newKeyboardEvents = {
@@ -96,21 +274,61 @@ export function initBackground(ctx, currentBackgroundMode) {
                     mandelbrotVars.zoom *= 1.03;
             },
             keyDown(key) {
+                if (key === "r") {
+                    mandelbrotVars.center[0] = 0;
+                    mandelbrotVars.center[1] = 0;
+                    mandelbrotVars.zoom = 1;
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
+        Icons.addMetric("Zoom", () => mandelbrotVars.zoom + "");
+        Icons.addMetric("X", () => mandelbrotVars.center[0] + "");
+        Icons.addMetric("Y", () => mandelbrotVars.center[1] + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+    }
+    else if (currentBackgroundMode === BackgroundMode.Bridson) {
+        setSeed();
+        RNG.setSeed(seed);
+        bridsonPoints = getPoints();
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    bridsonPoints = getPoints();
+                }
             },
             keyUp(key) {
             }
         };
         setKeyboardEvents(newKeyboardEvents);
     }
-    else if (currentBackgroundMode === BackgroundMode.Bridson) {
-        seed = Math.floor(Math.random() * 1000);
-        bridsonPoints = getPoints();
-    }
     else if (currentBackgroundMode === BackgroundMode.Conways) {
-        seed = Math.floor(Math.random() * 1000);
+        setSeed();
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initGrid();
+                }
+            },
+            keyUp(key) {
+            }
+        };
+        setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.Maze) {
-        seed = Math.floor(Math.random() * 1000);
+        setSeed();
         makeMaze();
         const newKeyboardEvents = {
             keyHold(keys) {
@@ -145,6 +363,10 @@ export function initBackground(ctx, currentBackgroundMode) {
                     console.log("A*");
                 }
                 else if (key === "r") {
+                    if (isTraversingMaze === false) {
+                        seed = Math.floor(Math.random() * 1000);
+                        makeMaze();
+                    }
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
                 }
@@ -153,9 +375,16 @@ export function initBackground(ctx, currentBackgroundMode) {
             },
         };
         setKeyboardEvents(newKeyboardEvents);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(Icons.getControl(Icons.getB(), "Sim BFS"));
+        Icons.addControl(Icons.getControl(Icons.getD(), "Sim DFS"));
+        Icons.addControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
+        Icons.addControl(Icons.getControl(Icons.getA(), "Sim A*"));
+        Icons.addControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
     }
 }
 export function drawBackground(canvas, ctx, currentBackgroundMode) {
+    Icons.updateMetrics();
     if (currentBackgroundMode === BackgroundMode.Primary) {
         canvas.style.background = getPrimaryColor();
     }
@@ -201,7 +430,6 @@ export function drawBackground(canvas, ctx, currentBackgroundMode) {
         drawIslands();
     }
     else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
-        RNG.setSeed(seed);
         drawRawPerlinGrid(perlinGrid);
     }
     else if (currentBackgroundMode === BackgroundMode.CaveCarving) {

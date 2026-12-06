@@ -29,95 +29,240 @@ let mandelbrotVars: BrotVars = {
 let bridsonPoints: Array<Array<number>> = [];
 let maze: Array<Array<MazeBox>> = [];
 let isTraversingMaze: boolean = false;
+let octaves = 4;
+
+function setSeed() {
+    seed = Math.floor(Math.random() * 1000);
+    RNG.setSeed(seed);
+}
+
+function initParticleCollisions() {
+    backgroundManager.clearAll();
+    for (let i: number = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle: Particle = new Particle(
+            ctx, coords[0]!, coords[1]!, RandomUtil.randInt(-25, 25), RandomUtil.randInt(-25, 25), Math.floor(Math.random() * 5 + 15), 0, true
+        );
+        backgroundManager.add(particle);
+    }
+}
+
+function initRandomDots() {
+    backgroundManager.clearAll();
+    for (let i: number = 0; i < numCircles; i++) {
+        for (let i: number = 0; i < numCircles; i++) {
+            const coords = RandomUtil.windowPosition();
+            let particle: Particle = new Particle(
+                ctx,
+                coords[0]!,
+                coords[1]!,
+                0,
+                0,
+                Math.floor(Math.random() * 10 + 5),
+                0,
+                false
+            );
+            backgroundManager.add(particle);
+        }
+    }
+}
+
+function initParticles() {
+    backgroundManager.clearAll();
+    for (let i: number = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle: Particle = new Particle(
+            ctx,
+            coords[0]!,
+            coords[1]!,
+            RandomUtil.randInt(-10, 10),
+            RandomUtil.randInt(-10, 10),
+            Math.floor(Math.random() * 10 + 5),
+            0,
+            true
+        );
+        backgroundManager.add(particle);
+    }
+}
+
+function initShimmeringStars() {
+    backgroundManager.clearAll();
+    for (let i: number = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle: Particle = new Particle(
+            ctx,
+            coords[0]!,
+            coords[1]!,
+            RandomUtil.randInt(-0.1, 0.1),
+            RandomUtil.randInt(-0.1, 0.1),
+            Math.floor(Math.random() * 3 + 2),
+            0,
+            true,
+            RandomUtil.randInt(1, 5) / 100,
+            Math.random() * Math.PI * 2
+        );
+        backgroundManager.add(particle);
+    }
+}
+
+function initConstellations() {
+    backgroundManager.clearAll();
+    for (let i: number = 0; i < numCircles; i++) {
+        const coords = RandomUtil.windowPosition();
+        let particle: Particle = new Particle(
+            ctx,
+            coords[0]!,
+            coords[1]!,
+            RandomUtil.randInt(-10, 10),
+            RandomUtil.randInt(-10, 10),
+            Math.floor(Math.random() * 10 + 5),
+            0,
+            true
+        );
+        backgroundManager.add(particle);
+    }
+}
 
 export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundMode: BackgroundMode) {
     backgroundManager.clearAll();
     Icons.clearControls();
     Icons.clearMetrics();
+    octaves = 4;
+    setSeed();
 
     if (currentBackgroundMode === BackgroundMode.RandomDots) {
-        for (let i: number = 0; i < numCircles; i++) {
-            for (let i: number = 0; i < numCircles; i++) {
-                const coords = RandomUtil.windowPosition();
-                let particle: Particle = new Particle(
-                    ctx,
-                    coords[0]!,
-                    coords[1]!,
-                    0,
-                    0,
-                    Math.floor(Math.random() * 10 + 5),
-                    0,
-                    false
-                );
-                backgroundManager.add(particle);
+        initRandomDots();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initRandomDots();
+                }
+            },
+            keyUp(key) {
             }
         }
-        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        setKeyboardEvents(newKeyboardEvents);
+        
     } else if (currentBackgroundMode === BackgroundMode.Particles) {
-        for (let i: number = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle: Particle = new Particle(
-                ctx,
-                coords[0]!,
-                coords[1]!,
-                RandomUtil.randInt(-10, 10),
-                RandomUtil.randInt(-10, 10),
-                Math.floor(Math.random() * 10 + 5),
-                0,
-                true
-            );
-            backgroundManager.add(particle);
-            Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        initParticles();
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initParticles();
+                }
+            },
+            keyUp(key) {
+            }
         }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.RandomConstellations) {
-        for (let i: number = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle: Particle = new Particle(
-                ctx,
-                coords[0]!,
-                coords[1]!,
-                RandomUtil.randInt(-10, 10),
-                RandomUtil.randInt(-10, 10),
-                Math.floor(Math.random() * 10 + 5),
-                0,
-                true
-            );
-            backgroundManager.add(particle);
-        }
+        initConstellations();
         Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initConstellations();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
+        
     } else if (currentBackgroundMode === BackgroundMode.ShimmeringStars) {
-        for (let i: number = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle: Particle = new Particle(
-                ctx,
-                coords[0]!,
-                coords[1]!,
-                RandomUtil.randInt(-0.1, 0.1),
-                RandomUtil.randInt(-0.1, 0.1),
-                Math.floor(Math.random() * 3 + 2),
-                0,
-                true,
-                RandomUtil.randInt(1, 5) / 100,
-                Math.random() * Math.PI * 2
-            );
-            backgroundManager.add(particle);
-        }
+        initShimmeringStars();
         Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initShimmeringStars();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.ParticleCollisions) {
-        for (let i: number = 0; i < numCircles; i++) {
-            const coords = RandomUtil.windowPosition();
-            let particle: Particle = new Particle(
-                ctx, coords[0]!, coords[1]!, RandomUtil.randInt(-25, 25), RandomUtil.randInt(-25, 25), Math.floor(Math.random() * 5 + 15), 0, true
-            );
-            backgroundManager.add(particle);
-        }
+        initParticleCollisions();
         Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                    initParticleCollisions();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.BFSIslands) {
-        seed = Math.floor(Math.random() * 1000);
         Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    setSeed();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
-        seed = Math.floor(Math.random() * 1000);
-        RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
         Icons.addMetric("Seed", () => seed + "");
         Icons.addMetric("Octaves", () => 4 + "");
@@ -130,13 +275,13 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         Icons.addControl(
             Icons.getControl(
                 Icons.getE(),
-                "Increase Octaves"
+                "Octaves +1 (Redraw)"
             )
         )
         Icons.addControl(
             Icons.getControl(
                 Icons.getQ(),
-                "Decrease Octaves"
+                "Octaves -1 (Redraw)"
             )
         )
         const newKeyboardEvents: KeyboardEvents = {
@@ -144,8 +289,14 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             },
             keyDown(key) {
                 if (key === "r") {
-                    seed = Math.floor(Math.random() * 1000);
-                    bridsonPoints = getPerlinGrid(4);
+                    setSeed()
+                    perlinGrid = getPerlinGrid(octaves);
+                } else if (key === "e") {
+                    octaves += 1
+                    octaves = Math.min(10, octaves);
+                } else if (key === "q") {
+                    octaves -= 1
+                    octaves = Math.max(1, octaves);
                 }
             },
             keyUp(key) {
@@ -153,7 +304,6 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         }
         setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.CaveCarving) {
-        seed = Math.floor(Math.random() * 1000);
         Icons.addMetric("Seed", () => seed + "");
         Icons.addControl(
             Icons.getControl(
@@ -166,7 +316,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             },
             keyDown(key) {
                 if (key === "r") {
-                    seed = Math.floor(Math.random() * 1000);
+                    setSeed();
                 }
             },
             keyUp(key) {
@@ -174,7 +324,6 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         }
         setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Map) {
-        seed = Math.floor(Math.random() * 1000);
         RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
         Icons.addMetric("Seed", () => seed + "");
@@ -184,13 +333,31 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 "Redraw"
             )
         )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getE(),
+                "Octaves +1 (Redraw)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getQ(),
+                "Octaves -1 (Redraw)"
+            )
+        )
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
             },
             keyDown(key) {
                 if (key === "r") {
-                    seed = Math.floor(Math.random() * 1000);
-                    perlinGrid = getPerlinGrid(4);
+                    setSeed()
+                    perlinGrid = getPerlinGrid(octaves);
+                } else if (key === "e") {
+                    octaves += 1
+                    octaves = Math.min(10, octaves);
+                } else if (key === "q") {
+                    octaves -= 1
+                    octaves = Math.max(1, octaves);
                 }
             },
             keyUp(key) {
@@ -230,7 +397,8 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             )
         )
     } else if (currentBackgroundMode === BackgroundMode.Bridson) {
-        seed = Math.floor(Math.random() * 1000);
+        setSeed();
+        RNG.setSeed(seed);
         bridsonPoints = getPoints();
         Icons.addMetric("Seed", () => seed + "");
         Icons.addControl(
@@ -244,7 +412,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             },
             keyDown(key) {
                 if (key === "r") {
-                    seed = Math.floor(Math.random() * 1000);
+                    setSeed();
                     bridsonPoints = getPoints();
                 }
             },
@@ -253,7 +421,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         }
         setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Conways) {
-        seed = Math.floor(Math.random() * 1000);
+        setSeed();
         Icons.addMetric("Seed", () => seed + "");
         Icons.addControl(
             Icons.getControl(
@@ -266,7 +434,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             },
             keyDown(key) {
                 if (key === "r") {
-                    seed = Math.floor(Math.random() * 1000);
+                    setSeed();
                     initGrid();
                 }
             },
@@ -275,7 +443,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         }
         setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Maze) {
-        seed = Math.floor(Math.random() * 1000);
+        setSeed();
         makeMaze();
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
@@ -390,7 +558,6 @@ export function drawBackground(canvas: HTMLCanvasElement, ctx: CanvasRenderingCo
         RNG.setSeed(seed);
         drawIslands();
     } else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
-        RNG.setSeed(seed);
         drawRawPerlinGrid(perlinGrid);
     } else if (currentBackgroundMode === BackgroundMode.CaveCarving) {
         RNG.setSeed(seed);

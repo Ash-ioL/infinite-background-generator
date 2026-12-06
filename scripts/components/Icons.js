@@ -1,8 +1,9 @@
 export class Icons {
     static metricContainer = document.getElementById("metrics");
     static controlsContainer = document.getElementById("controls");
+    static metricList = [];
     static getA() {
-        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="1" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M26 27l6-5v19m-6 0h12" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="A" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M24 41l8-19 8 19m-13-6h10" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
     }
     static getW() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="W" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M20 22l5 19 7-13 7 13 5-19" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
@@ -23,10 +24,13 @@ export class Icons {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Scroll-wheel" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="34" height="53" rx="17" fill="#fffdf4"></rect><path d="M15 27h34"></path><rect x="28" y="13" width="8" height="19" rx="4" fill="#d8ee75"></rect><path d="M30 20h4m-4 5h4"></path></g></g></svg>';
     }
     static getE() {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="E" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M39 22H25v19h14M25 31.5h11" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="E" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M39 22H25v19h14M25 31.5h11" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
     }
     static getQ() {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Q" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M41 31.5a9 9.5 0 1 1-18 0 9 9.5 0 1 1 18 0zM35 36l7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Q" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M41 31.5a9 9.5 0 1 1-18 0 9 9.5 0 1 1 18 0zM35 36l7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getR() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="R" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M25 41V22h8a5 5 0 0 1 0 10h-8m7 0 8 9" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
     }
     static getControl(icon, action) {
         let div = document.createElement("div");
@@ -34,10 +38,13 @@ export class Icons {
         div.innerHTML = `${icon}<p class="control-key">${action}</p>`;
         return div;
     }
-    static getMetric(key, value) {
+    static addMetric(key, value) {
         let div = document.createElement('div');
         div.classList.add('metric');
-        div.innerHTML = `<label class="metric-label">${key}</label><p class="metric-value">${value}</p>`;
+        div.innerHTML = `<label class="metric-label">${key}</label><p class="metric-value">${value()}</p>`;
+        const instance = new Metric(value, div);
+        this.metricList.push(instance);
+        this.metricContainer.append(div);
         return div;
     }
     static clearControls() {
@@ -45,12 +52,30 @@ export class Icons {
     }
     static clearMetrics() {
         this.metricContainer.innerHTML = "";
+        this.metricList = [];
     }
     static addControl(div) {
         this.controlsContainer.append(div);
     }
-    static addMetric(div) {
-        this.metricContainer.append(div);
+    static updateMetrics() {
+        for (const metric of this.metricList) {
+            metric.update();
+        }
+    }
+}
+class Metric {
+    val;
+    div;
+    keyDiv;
+    valDiv;
+    constructor(val, div) {
+        this.val = val;
+        this.div = div;
+        this.keyDiv = div.querySelector(".metric-label");
+        this.valDiv = div.querySelector(".metric-value");
+    }
+    update() {
+        this.valDiv.innerText = "" + this.val();
     }
 }
 //# sourceMappingURL=Icons.js.map
