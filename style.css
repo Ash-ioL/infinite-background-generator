@@ -115,9 +115,9 @@ span#title {
 }
 
 .main-header {
-    font-size: 16px;
+    font-size: 1.25rem;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin: 0;
 }
 
 .radio-group {
@@ -412,5 +412,53 @@ div.radio-group div.selections {
         max-width: 70rem;
         opacity: 1;
         pointer-events: auto;
+    }
+}
+
+/* style the "metrics" and "controls" */
+
+#metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4vh;
+
+    & .metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        padding: 10px 12px;
+        background-color: rgb(41, 41, 41);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        font-size: 1rem;
+
+        & :last-child {
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            font-size: 0.875rem;
+        }
+    }
+}
+
+#controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4vh;
+
+    & .control {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        padding: 10px 12px;
+        background-color: rgb(41, 41, 41);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        font-size: 1rem;
     }
 }

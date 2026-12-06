@@ -18,8 +18,11 @@ Scroll down to versions section for different instructions for different checkpo
 - CSS
 - TypeScript
 
-## Versions
+## Credit
 
+- https://juliocacko.itch.io/free-input-prompts - controls icons
+
+## Versions
 ### W1: "HTML Canvas Whiteboard"
 
 **Demo Link:** [ash-iol.github.io/infinite-background-generator/versions/w1](https://ash-iol.github.io/infinite-background-generator/versions/w1)
