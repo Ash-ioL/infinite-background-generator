@@ -23,6 +23,12 @@ export class Icons {
     static getScroll() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Scroll-wheel" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="34" height="53" rx="17" fill="#fffdf4"></rect><path d="M15 27h34"></path><rect x="28" y="13" width="8" height="19" rx="4" fill="#d8ee75"></rect><path d="M30 20h4m-4 5h4"></path></g></g></svg>';
     }
+    static getE() {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="E" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M39 22H25v19h14M25 31.5h11" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getQ() {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Q" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M41 31.5a9 9.5 0 1 1-18 0 9 9.5 0 1 1 18 0zM35 36l7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
 
     static getControl(icon: string, action: string) {
         let div: HTMLDivElement = document.createElement("div");
