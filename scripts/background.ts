@@ -378,7 +378,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "r") {
                     mandelbrotVars.center[0] = 0;
                     mandelbrotVars.center[1] = 0;
-                    mandelbrotVars.zoom = 1;
+                    mandelbrotVars.zoom = 2.25;
                 }
             },
             keyUp(key: string) {
@@ -387,13 +387,37 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         setKeyboardEvents(
             newKeyboardEvents
         );
-        Icons.addMetric("Zoom", () => mandelbrotVars.zoom + "");
-        Icons.addMetric("X", () => mandelbrotVars.center[0] + "");
-        Icons.addMetric("Y", () => mandelbrotVars.center[1] + "");
+        Icons.addMetric("Zoom", () => mandelbrotVars.zoom.toExponential(2) + "");
+        Icons.addMetric("X", () => mandelbrotVars.center[0]?.toExponential(2) + "");
+        Icons.addMetric("Y", () => mandelbrotVars.center[1]?.toExponential(2) + "");
         Icons.addControl(
             Icons.getControl(
                 Icons.getR(),
                 "Redraw"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getW(),
+                "Up"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getA(),
+                "Left"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getS(),
+                "Down"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getD(),
+                "Right"
             )
         )
     } else if (currentBackgroundMode === BackgroundMode.Bridson) {
@@ -479,6 +503,8 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                         makeMaze();
                     }
                     isTraversingMaze = false;
+                    putInitPointer();
+                    clearVisited();
                     console.log("Reset Pointers");
                 }
             },

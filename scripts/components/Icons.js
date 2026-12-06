@@ -48,10 +48,10 @@ export class Icons {
         return div;
     }
     static clearControls() {
-        this.controlsContainer.innerHTML = "";
+        this.controlsContainer.innerHTML = '<h2 class="main-header">Bindings</h2>';
     }
     static clearMetrics() {
-        this.metricContainer.innerHTML = "";
+        this.metricContainer.innerHTML = '<h2 class="main-header">Telemetry</h2>';
         this.metricList = [];
     }
     static addControl(div) {
