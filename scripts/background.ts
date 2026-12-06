@@ -12,6 +12,7 @@ import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
+import { Icons } from "./components/Icons.js";
 
 let numCircles: number = 50;
 
@@ -31,6 +32,9 @@ let isTraversingMaze: boolean = false;
 
 export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundMode: BackgroundMode) {
     backgroundManager.clearAll();
+    Icons.clearControls();
+    Icons.clearMetrics();
+
     if (currentBackgroundMode === BackgroundMode.RandomDots) {
         for (let i: number = 0; i < numCircles; i++) {
             for (let i: number = 0; i < numCircles; i++) {
@@ -48,6 +52,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 backgroundManager.add(particle);
             }
         }
+        
     } else if (currentBackgroundMode === BackgroundMode.Particles) {
         for (let i: number = 0; i < numCircles; i++) {
             const coords = RandomUtil.windowPosition();
