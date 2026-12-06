@@ -33,6 +33,9 @@ export class Icons {
     static getQ() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Q" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M41 31.5a9 9.5 0 1 1-18 0 9 9.5 0 1 1 18 0zM35 36l7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
     }
+    static getR() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="R" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M25 41V22h8a5 5 0 0 1 0 10h-8m7 0 8 9" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
 
     static getControl(icon: string, action: string) {
         let div: HTMLDivElement = document.createElement("div");
@@ -41,12 +44,13 @@ export class Icons {
         return div;
     }
 
-    static getMetric(key: string, value: Supplier<string>) {
+    static addMetric(key: string, value: Supplier<string>) {
         let div: HTMLDivElement = document.createElement('div');
         div.classList.add('metric');
         div.innerHTML = `<label class="metric-label">${key}</label><p class="metric-value">${value()}</p>`;
         const instance = new Metric(value, div);
         this.metricList.push(instance);
+        this.metricContainer.append(div);
         return div;
     }
 
@@ -61,10 +65,12 @@ export class Icons {
 
     static addControl(div: HTMLDivElement) {
         this.controlsContainer.append(div);
-    } 
+    }
 
-    static addMetric(div: HTMLDivElement) {
-        this.metricContainer.append(div);
+    static updateMetrics() {
+        for (const metric of this.metricList) {
+            metric.update();
+        }
     }
 }
 

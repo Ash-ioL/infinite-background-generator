@@ -43,7 +43,7 @@ function randomBigIntFromRNG(n: number): bigint {
   return result;
 }
 
-function initGrid() {
+export function initGrid() {
     for (let i = 0; i < grid.length; i++) {
         grid[i] = randomBigIntFromRNG(cols) & randomBigIntFromRNG(cols);
     }

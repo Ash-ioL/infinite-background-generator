@@ -9,7 +9,7 @@ import type { KeyboardEvents } from "./events.js";
 import { setKeyboardEvents } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
-import { drawGrid, updateGridIfTime } from "./algorithms/conways.js";
+import { drawGrid, updateGridIfTime, initGrid } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
@@ -52,7 +52,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 backgroundManager.add(particle);
             }
         }
-        
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
     } else if (currentBackgroundMode === BackgroundMode.Particles) {
         for (let i: number = 0; i < numCircles; i++) {
             const coords = RandomUtil.windowPosition();
@@ -67,6 +67,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 true
             );
             backgroundManager.add(particle);
+            Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
         }
     } else if (currentBackgroundMode === BackgroundMode.RandomConstellations) {
         for (let i: number = 0; i < numCircles; i++) {
@@ -83,6 +84,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             );
             backgroundManager.add(particle);
         }
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
     } else if (currentBackgroundMode === BackgroundMode.ShimmeringStars) {
         for (let i: number = 0; i < numCircles; i++) {
             const coords = RandomUtil.windowPosition();
@@ -100,6 +102,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             );
             backgroundManager.add(particle);
         }
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
     } else if (currentBackgroundMode === BackgroundMode.ParticleCollisions) {
         for (let i: number = 0; i < numCircles; i++) {
             const coords = RandomUtil.windowPosition();
@@ -108,20 +111,93 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             );
             backgroundManager.add(particle);
         }
+        Icons.addMetric("# Circles", () => backgroundManager.particleArray.length + "");
     } else if (currentBackgroundMode === BackgroundMode.BFSIslands) {
         seed = Math.floor(Math.random() * 1000);
+        Icons.addMetric("Seed", () => seed + "");
     } else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
         seed = Math.floor(Math.random() * 1000);
         RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Octaves", () => 4 + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getE(),
+                "Increase Octaves"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getQ(),
+                "Decrease Octaves"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    seed = Math.floor(Math.random() * 1000);
+                    bridsonPoints = getPerlinGrid(4);
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.CaveCarving) {
         seed = Math.floor(Math.random() * 1000);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    seed = Math.floor(Math.random() * 1000);
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Map) {
         seed = Math.floor(Math.random() * 1000);
         RNG.setSeed(seed);
         perlinGrid = getPerlinGrid(4);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    seed = Math.floor(Math.random() * 1000);
+                    perlinGrid = getPerlinGrid(4);
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Mandelbrot) {
-
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean>) {
                 if (keys["w"]) mandelbrotVars.center[1]! -= mandelbrotVars.stepSize * mandelbrotVars.zoom;
@@ -132,6 +208,11 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (keys["q"]) mandelbrotVars.zoom *= 1.03;
             },
             keyDown(key: string) {
+                if (key === "r") {
+                    mandelbrotVars.center[0] = 0;
+                    mandelbrotVars.center[1] = 0;
+                    mandelbrotVars.zoom = 1;
+                }
             },
             keyUp(key: string) {
             }
@@ -139,11 +220,60 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         setKeyboardEvents(
             newKeyboardEvents
         );
+        Icons.addMetric("Zoom", () => mandelbrotVars.zoom + "");
+        Icons.addMetric("X", () => mandelbrotVars.center[0] + "");
+        Icons.addMetric("Y", () => mandelbrotVars.center[1] + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
     } else if (currentBackgroundMode === BackgroundMode.Bridson) {
         seed = Math.floor(Math.random() * 1000);
         bridsonPoints = getPoints();
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    seed = Math.floor(Math.random() * 1000);
+                    bridsonPoints = getPoints();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Conways) {
         seed = Math.floor(Math.random() * 1000);
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Redraw"
+            )
+        )
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                if (key === "r") {
+                    seed = Math.floor(Math.random() * 1000);
+                    initGrid();
+                }
+            },
+            keyUp(key) {
+            }
+        }
+        setKeyboardEvents(newKeyboardEvents);
     } else if (currentBackgroundMode === BackgroundMode.Maze) {
         seed = Math.floor(Math.random() * 1000);
         makeMaze();
@@ -176,6 +306,10 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     setMode("A*");
                     console.log("A*");
                 } else if (key === "r"){
+                    if (isTraversingMaze === false) {
+                        seed = Math.floor(Math.random() * 1000);
+                        makeMaze();
+                    }
                     isTraversingMaze = false;
                     console.log("Reset Pointers");
                 }
@@ -186,10 +320,42 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         setKeyboardEvents(
             newKeyboardEvents
         );
+        Icons.addMetric("Seed", () => seed + "");
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getB(),
+                "Sim BFS"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getD(),
+                "Sim DFS"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.get1(),
+                "Sim 1-0 BFS"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getA(),
+                "Sim A*"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Reset Sim (1) / Redraw (2)"
+            )
+        )
     }
 }
 
 export function drawBackground(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, currentBackgroundMode: BackgroundMode) {
+    Icons.updateMetrics();
     if (currentBackgroundMode === BackgroundMode.Primary) {
         canvas.style.background = getPrimaryColor();
     } else if (currentBackgroundMode === BackgroundMode.Secondary) {
