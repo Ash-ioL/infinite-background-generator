@@ -8,7 +8,7 @@ import { RNG } from "./util.js";
 import { setKeyboardEvents } from "./events.js";
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
-import { drawGrid, updateGridIfTime, initGrid } from "./algorithms/conways.js";
+import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
@@ -290,15 +290,20 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addMetric("Seed", () => seed + "");
         Icons.addMetric("Rows", () => Telemetry.entries["conways/size"] + "");
         Icons.addMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
+        Icons.addMetric("Paused", () => Telemetry.entries["conways/paused"] ? "Yes" : "No");
         Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
         Icons.addControl(Icons.getControl(Icons.getE(), "Rows +(x) (Redraw)"));
         Icons.addControl(Icons.getControl(Icons.getQ(), "Rows -(x) (Redraw)"));
         Icons.addControl(Icons.getControl(Icons.getA(), "Interval -(x)"));
         Icons.addControl(Icons.getControl(Icons.getD(), "Interval +(x)"));
+        Icons.addControl(Icons.getControl(Icons.get1(), "Pause/Resume"));
+        Icons.addControl(Icons.getControl(Icons.getLClick(), "Toggle Cell (Paused & Cursor=Pointer)"));
+        Icons.addControl(Icons.getControl(Icons.getC(), "Copy Grid (Paused)"));
+        Icons.addControl(Icons.getControl(Icons.getV(), "Paste Grid (Paused)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
-            keyDown(key) {
+            async keyDown(key) {
                 if (key === "r") {
                     setSeed();
                     initGrid();
@@ -313,7 +318,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["conways/size"] -= 10;
                     else
                         Telemetry.entries["conways/size"] -= 20;
-                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(1000, Telemetry.entries["conways/size"]));
+                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
                 }
                 else if (key === "e") {
                     let size = Telemetry.entries["conways/size"];
@@ -325,7 +330,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["conways/size"] += 10;
                     else
                         Telemetry.entries["conways/size"] += 20;
-                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(1000, Telemetry.entries["conways/size"]));
+                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
                 }
                 else if (key === "a") {
                     let size = Telemetry.entries["conways/interval"];
@@ -350,6 +355,19 @@ export function initBackground(ctx, currentBackgroundMode) {
                     else
                         Telemetry.entries["conways/interval"] += 20;
                     Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                }
+                else if (key === "1") {
+                    Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
+                }
+                else if (key === "c") {
+                    if (Telemetry.entries["conways/paused"])
+                        navigator.clipboard.writeText(exportGrid());
+                }
+                else if (key === "v") {
+                    if (Telemetry.entries["conways/paused"]) {
+                        const text = await navigator.clipboard.readText();
+                        importGrid(text);
+                    }
                 }
             },
             keyUp(key) {

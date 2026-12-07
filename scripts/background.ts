@@ -9,7 +9,7 @@ import type { KeyboardEvents } from "./events.js";
 import { setKeyboardEvents } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
-import { drawGrid, updateGridIfTime, initGrid } from "./algorithms/conways.js";
+import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
@@ -409,6 +409,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         Icons.addMetric("Seed", () => seed + "");
         Icons.addMetric("Rows", () => Telemetry.entries["conways/size"] + "");
         Icons.addMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
+        Icons.addMetric("Paused", () => Telemetry.entries["conways/paused"] ? "Yes" : "No");
         Icons.addControl(
             Icons.getControl(
                 Icons.getR(),
@@ -439,10 +440,34 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 "Interval +(x)"
             )
         )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.get1(),
+                "Pause/Resume"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getLClick(),
+                "Toggle Cell (Paused & Cursor=Pointer)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getC(),
+                "Copy Grid (Paused)"
+            )
+        );
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getV(),
+                "Paste Grid (Paused)"
+            )
+        );
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
             },
-            keyDown(key) {
+            async keyDown(key) {
                 if (key === "r") {
                     setSeed();
                     initGrid();
@@ -474,6 +499,15 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (size < 200) Telemetry.entries["conways/interval"] += 10;
                     else Telemetry.entries["conways/interval"] += 20;
                     Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                } else if (key === "1") {
+                    Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
+                } else if (key === "c") {
+                    if (Telemetry.entries["conways/paused"]) navigator.clipboard.writeText(exportGrid());
+                } else if (key === "v") {
+                    if (Telemetry.entries["conways/paused"]) {
+                        const text = await navigator.clipboard.readText();
+                        importGrid(text);
+                    }
                 }
             },
             keyUp(key) {

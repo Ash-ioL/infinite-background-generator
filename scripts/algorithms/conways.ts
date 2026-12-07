@@ -57,6 +57,32 @@ function randomBigIntFromRNG(n: number): bigint {
   return result;
 }
 
+export function exportGrid(): string {
+    let res = "";
+    for (let mask of grid) {
+        res += mask;
+    }
+    return res;
+}
+
+export function importGrid(s: string) {
+    createGrid()
+    grid = [];
+    let n = s.length;
+
+    if (n % cols !== 0 || n / cols !== Telemetry.entries["conways/size"]) {
+        initGrid();
+        alert("Grid code might be invalid for this confiugration of rows and columns. A random grid was generated instead.");
+        return;
+    }
+
+    while (s) {
+        let row = s.slice(0, cols);
+        grid.push(BigInt(row));
+        s = s.slice(cols);
+    }
+}
+
 export function initGrid() {
     createGrid();
     for (let i = 0; i < grid.length; i++) {
@@ -135,7 +161,7 @@ export function updateGridIfTime() {
     if (prevTime === -1) prevTime = Date.now();
     let curTime = Date.now();
     let deltaTime = curTime - prevTime;
-    if (deltaTime > getInterval()) {
+    if (deltaTime > getInterval() && !Telemetry.entries["conways/paused"]) {
         prevTime = curTime;
         updateGrid();
     } 
