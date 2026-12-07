@@ -5,11 +5,11 @@ import Particle from "./components/Particle.js";
 import ParticleManager from "./components/ParticleManager.js";
 import { getPerlinGrid, drawMap, drawCaves, drawIslands, drawRawPerlinGrid } from "./algorithms/perlin.js";
 import { RNG } from "./util.js";
-import type { KeyboardEvents } from "./events.js";
-import { setKeyboardEvents } from "./events.js";
+import type { KeyboardEvents, MouseEvents } from "./events.js";
+import { setKeyboardEvents, setMouseEvents } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
-import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid } from "./algorithms/conways.js";
+import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
@@ -404,6 +404,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         Icons.addMetric("Rows", () => Telemetry.entries["conways/size"] + "");
         Icons.addMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
         Icons.addMetric("Paused", () => Telemetry.entries["conways/paused"] ? "Yes" : "No");
+        Icons.addMetric("Auto Reset", () => Telemetry.entries["conways/autoReset"] ? "Yes" : "No");
         Icons.addControl(
             Icons.getControl(
                 Icons.getR(),
@@ -464,6 +465,18 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 "Paste Grid (Paused)"
             )
         );
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getB(),
+                "Clear Grid (Paused)"
+            )
+        );
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getW(),
+                "Toggle Auto Reset (Paused)"
+            )
+        );
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
             },
@@ -519,12 +532,37 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     }
                 } else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
+                } else if (key === "b") {
+                    if (Telemetry.entries["conways/paused"]) {
+                        clearGrid();
+                    }
+                } else if (key === "w") {
+                    Telemetry.entries["conways/autoReset"] = !Telemetry.entries["conways/autoReset"];
                 }
             },
             keyUp(key) {
             }
         }
         setKeyboardEvents(newKeyboardEvents);
+
+        const newMouseEvents: MouseEvents = {
+            click() {
+                if (Telemetry.entries["conways/paused"]) {
+                    if (MouseUtil.x() === undefined || MouseUtil.y() === undefined) return;
+                    toggleAtMouse();
+                }
+            },
+            move() {
+               
+            },
+            hold() {
+                
+            },
+            scroll() {},
+        };
+        setMouseEvents(
+            newMouseEvents
+        );
     } else if (currentBackgroundMode === BackgroundMode.Maze) {
         setSeed();
         makeMaze();

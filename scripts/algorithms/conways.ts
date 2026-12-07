@@ -1,5 +1,6 @@
 import { MouseUtil, RNG } from "../util.js";
 import { Telemetry } from "../telemetryManager.js";
+import { currentCursorMode, CursorMode } from "../main.js";
 
 let isLoading = false;
 
@@ -22,7 +23,6 @@ let grid: Array<bigint>;
 let nextGrid: Array<bigint>;
 let blockSize: number;
 let cols: number;
-let maxUpdates = 100;
 
 function createGrid() {
     n = Telemetry.entries["conways/size"];
@@ -147,7 +147,7 @@ function updateGrid() {
     copyNextGrid();
     if (updates == prevUpdates) {
         updateStreak++;
-        if (updateStreak > maxUpdates) {
+        if (updateStreak > Telemetry.entries["conways/maxUpdates"] && Telemetry.entries["conways/maxUpdates"] > 0 && !Telemetry.entries["conways/autoReset"]) {
             initGrid();
             updateStreak = 1;
         }
@@ -155,6 +155,17 @@ function updateGrid() {
         updateStreak = 1;
     }
     prevUpdates = updates;
+}
+
+export function toggleAtMouse() {
+    let x = MouseUtil.x();
+    let y = MouseUtil.y();
+    if (x && y) {
+        let row = Math.floor(y / blockSize);
+        let col = Math.floor(x / blockSize);
+        let mask: bigint = 2n ** BigInt(col);
+        grid[row]! ^= mask;
+    }
 }
 
 export function updateGridIfTime() {
@@ -165,6 +176,12 @@ export function updateGridIfTime() {
         prevTime = curTime;
         updateGrid();
     } 
+}
+
+export function clearGrid() {
+    for (let i = 0; i < grid.length; i++) {
+        grid[i] = 0n;
+    }
 }
 
 export function drawGrid(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, primaryColor = "white",  secondaryColor = "white") {
@@ -179,8 +196,7 @@ export function drawGrid(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2
             let y = MouseUtil.y();
             let mask: bigint = 2n ** BigInt(j);
             ctx.fillStyle = primaryColor;
-
-            if (Telemetry.entries["conways/paused"] && x && y && x < j * cellWidth + cellWidth && x > j * cellWidth && y < i * cellWidth + cellWidth && y > i * cellWidth) {
+            if (currentCursorMode === CursorMode.None &&Telemetry.entries["conways/paused"] && x && y && x < j * cellWidth + cellWidth && x > j * cellWidth && y < i * cellWidth + cellWidth && y > i * cellWidth) {
                 ctx.fillStyle = secondaryColor;
 
                 if (!(BigInt(grid[i]!) & mask)) {

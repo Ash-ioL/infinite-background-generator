@@ -19,6 +19,7 @@ export declare function initKeyboardEvents(): void;
 export declare function mouseTasks(): void;
 export declare function keyboardTasks(): void;
 export declare function setMouseEvents(newMouseEvents: MouseEvents): void;
+export declare function setMouseEvents2(newMouseEvents: MouseEvents): void;
 export declare function setKeyboardEvents(newKeyboardEvents: KeyboardEvents): void;
 export declare function resetMouseEvents(): void;
 export declare function resetKeyboardEvents(): void;

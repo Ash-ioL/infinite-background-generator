@@ -3,6 +3,8 @@ export class Telemetry {
         "conways/size": 50,
         "conways/interval": 50,
         "conways/paused": false,
+        "conways/maxUpdates": 100,
+        "conways/autoReset": false,
     };
 
     static setDefault() {
@@ -10,6 +12,8 @@ export class Telemetry {
             "conways/size": 50,
             "conways/interval": 50,
             "conways/paused": false,
-        }
+            "conways/maxUpdates": 100,
+            "conways/autoReset": false,
+        };
     }
 }

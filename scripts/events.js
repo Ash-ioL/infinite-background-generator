@@ -9,6 +9,16 @@ let currentMouseEvents = {
     scroll() {
     },
 };
+let currentMouseEvents2 = {
+    click() {
+    },
+    move() {
+    },
+    hold() {
+    },
+    scroll() {
+    },
+};
 let currentKeyboardEvents = {
     keyHold(keys) {
     },
@@ -27,10 +37,12 @@ export function isMouseDown() {
 export function initMouseEvents(canvas) {
     canvas.addEventListener("click", () => {
         currentMouseEvents.click();
+        currentMouseEvents2.click();
     });
     canvas.addEventListener("mousemove", (event) => {
         MouseUtil.setPosition(event.clientX, event.clientY);
         currentMouseEvents.move();
+        currentMouseEvents2.move();
     });
     canvas.addEventListener("mousedown", (event) => {
         MouseUtil.setPosition(event.clientX, event.clientY);
@@ -41,6 +53,7 @@ export function initMouseEvents(canvas) {
     });
     canvas.addEventListener("wheel", () => {
         currentMouseEvents.scroll();
+        currentMouseEvents2.scroll();
     });
     recordWheel();
 }
@@ -57,6 +70,7 @@ export function initKeyboardEvents() {
 export function mouseTasks() {
     if (mouseIsDown) {
         currentMouseEvents.hold();
+        currentMouseEvents2.hold();
     }
     currentForeverEvent.run();
 }
@@ -71,11 +85,24 @@ export function keyboardTasks() {
 export function setMouseEvents(newMouseEvents) {
     currentMouseEvents = newMouseEvents;
 }
+export function setMouseEvents2(newMouseEvents) {
+    currentMouseEvents2 = newMouseEvents;
+}
 export function setKeyboardEvents(newKeyboardEvents) {
     currentKeyboardEvents = newKeyboardEvents;
 }
 export function resetMouseEvents() {
     currentMouseEvents = {
+        click() {
+        },
+        move() {
+        },
+        hold() {
+        },
+        scroll() {
+        },
+    };
+    currentMouseEvents2 = {
         click() {
         },
         move() {
