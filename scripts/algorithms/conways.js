@@ -44,7 +44,7 @@ function randomBigIntFromRNG(n) {
 export function exportGrid() {
     let res = "";
     for (let mask of grid) {
-        res += mask;
+        res += mask.toString(2).padStart(cols, "0");
     }
     return res;
 }
@@ -59,7 +59,7 @@ export function importGrid(s) {
     }
     while (s) {
         let row = s.slice(0, cols);
-        grid.push(BigInt(row));
+        grid.push(BigInt("0b" + row));
         s = s.slice(cols);
     }
 }

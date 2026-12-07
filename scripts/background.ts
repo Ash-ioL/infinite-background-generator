@@ -502,10 +502,19 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 } else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
                 } else if (key === "c") {
-                    if (Telemetry.entries["conways/paused"]) navigator.clipboard.writeText(exportGrid());
-                } else if (key === "v") {
+                    console.log("c")
                     if (Telemetry.entries["conways/paused"]) {
-                        const text = await navigator.clipboard.readText();
+                        console.log("COPIED!")
+                        let text = exportGrid();
+                        navigator.clipboard.writeText(text);
+                    }
+                } else if (key === "v") {
+                    console.log("v")
+                    if (Telemetry.entries["conways/paused"]) {
+                        console.log("PASTE")
+                        let text = await navigator.clipboard.readText();
+                        console.log(text);
+                        console.log(text.length);
                         importGrid(text);
                     }
                 }

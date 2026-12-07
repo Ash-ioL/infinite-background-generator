@@ -360,12 +360,22 @@ export function initBackground(ctx, currentBackgroundMode) {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
                 }
                 else if (key === "c") {
-                    if (Telemetry.entries["conways/paused"])
-                        navigator.clipboard.writeText(exportGrid());
+                    console.log("c");
+                    if (Telemetry.entries["conways/paused"]) {
+                        console.log("COPIED!");
+                        let text = exportGrid();
+                        let b64 = btoa(text);
+                        navigator.clipboard.writeText(b64);
+                    }
                 }
                 else if (key === "v") {
+                    console.log("v");
                     if (Telemetry.entries["conways/paused"]) {
-                        const text = await navigator.clipboard.readText();
+                        console.log("PASTE");
+                        let text = await navigator.clipboard.readText();
+                        text = atob(text);
+                        console.log(text);
+                        console.log(text.length);
                         importGrid(text);
                     }
                 }
