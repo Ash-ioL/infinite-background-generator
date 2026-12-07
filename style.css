@@ -415,8 +415,6 @@ div.radio-group div.selections {
     }
 }
 
-/* style the "metrics" and "controls" */
-
 #metrics {
     display: flex;
     flex-direction: column;
@@ -460,5 +458,16 @@ div.radio-group div.selections {
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 6px;
         font-size: 1rem;
+        
+        & .control-icon {
+            flex-shrink: 0;
+            height: 80%;
+            width: auto;
+            aspect-ratio: 1 / 1;
+        }
+
+        & .control-key {
+            text-align: right;
+        }
     }
 }

@@ -183,10 +183,10 @@ export function initBackground(ctx, currentBackgroundMode) {
         };
         setKeyboardEvents(newKeyboardEvents);
     }
-    else if (currentBackgroundMode === BackgroundMode.PerlinNoise) {
+    else if (currentBackgroundMode === BackgroundMode.PerlinNoise || currentBackgroundMode === BackgroundMode.Map) {
         perlinGrid = getPerlinGrid(4);
         Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("Octaves", () => 4 + "");
+        Icons.addMetric("Octaves", () => octaves + "");
         Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
         Icons.addControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
         Icons.addControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
@@ -221,35 +221,6 @@ export function initBackground(ctx, currentBackgroundMode) {
             keyDown(key) {
                 if (key === "r") {
                     setSeed();
-                }
-            },
-            keyUp(key) {
-            }
-        };
-        setKeyboardEvents(newKeyboardEvents);
-    }
-    else if (currentBackgroundMode === BackgroundMode.Map) {
-        RNG.setSeed(seed);
-        perlinGrid = getPerlinGrid(4);
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
-        const newKeyboardEvents = {
-            keyHold(keys) {
-            },
-            keyDown(key) {
-                if (key === "r") {
-                    setSeed();
-                    perlinGrid = getPerlinGrid(octaves);
-                }
-                else if (key === "e") {
-                    octaves += 1;
-                    octaves = Math.min(10, octaves);
-                }
-                else if (key === "q") {
-                    octaves -= 1;
-                    octaves = Math.max(1, octaves);
                 }
             },
             keyUp(key) {
