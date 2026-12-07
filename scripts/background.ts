@@ -13,6 +13,7 @@ import { drawGrid, updateGridIfTime, initGrid } from "./algorithms/conways.js";
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
+import { Telemetry } from "./telemetryManager.js";
 
 let numCircles: number = 50;
 
@@ -406,10 +407,36 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
     } else if (currentBackgroundMode === BackgroundMode.Conways) {
         setSeed();
         Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Rows", () => Telemetry.entries["conways/size"] + "");
+        Icons.addMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
         Icons.addControl(
             Icons.getControl(
                 Icons.getR(),
                 "Redraw"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getE(),
+                "Rows +(x) (Redraw)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getQ(),
+                "Rows -(x) (Redraw)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getA(),
+                "Interval -(x)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getD(),
+                "Interval +(x)"
             )
         )
         const newKeyboardEvents: KeyboardEvents = {
@@ -419,6 +446,34 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "r") {
                     setSeed();
                     initGrid();
+                } else if (key === "q") {
+                    let size = Telemetry.entries["conways/size"];
+                    if (size < 15 && size > 2) Telemetry.entries["conways/size"] -= 1;
+                    else if (size < 80) Telemetry.entries["conways/size"] -= 5;
+                    else if (size < 200) Telemetry.entries["conways/size"] -= 10;
+                    else Telemetry.entries["conways/size"] -= 20;
+                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
+                } else if (key === "e") {
+                    let size = Telemetry.entries["conways/size"];
+                    if (size < 15) Telemetry.entries["conways/size"] += 1;
+                    else if (size < 80) Telemetry.entries["conways/size"] += 5;
+                    else if (size < 200) Telemetry.entries["conways/size"] += 10;
+                    else Telemetry.entries["conways/size"] += 20;
+                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
+                } else if (key === "a") {
+                    let size = Telemetry.entries["conways/interval"];
+                    if (size < 15) Telemetry.entries["conways/interval"] -= 1;
+                    else if (size < 80) Telemetry.entries["conways/interval"] -= 5;
+                    else if (size < 200) Telemetry.entries["conways/interval"] -= 10;
+                    else Telemetry.entries["conways/interval"] -= 20;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                } else if (key === "d") {
+                    let size = Telemetry.entries["conways/interval"];
+                    if (size < 15) Telemetry.entries["conways/interval"] += 1;
+                    else if (size < 80) Telemetry.entries["conways/interval"] += 5;
+                    else if (size < 200) Telemetry.entries["conways/interval"] += 10;
+                    else Telemetry.entries["conways/interval"] += 20;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
                 }
             },
             keyUp(key) {

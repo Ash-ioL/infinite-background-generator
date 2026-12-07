@@ -1,4 +1,5 @@
 import { RNG } from "../util.js";
+import { Telemetry } from "../telemetryManager.js";
 
 let isLoading = false;
 
@@ -11,18 +12,31 @@ let isLoading = false;
 
 // 128, 64, 32, 16, 8, 4, 2, 1
 
+
+
 let prevTime: number = Date.now();
 let prevUpdates = 0;
 let updateStreak = 1;
-let interval = 2;
-let n = 200; // rows
+let n: number; // rows
+let grid: Array<bigint>;
+let nextGrid: Array<bigint>;
+let blockSize: number;
+let cols: number;
 let maxUpdates = 100;
 
-let blockSize = window.innerHeight / n;
-let cols = Math.floor(window.innerWidth / blockSize);
+function createGrid() {
+    n = Telemetry.entries["conways/size"];
+    grid =  Array(n).fill(0n);
+    nextGrid = Array(n).fill(0n);
+    blockSize = window.innerHeight / n;
+    cols = Math.floor(window.innerWidth / blockSize)
+}
 
-let grid: Array<bigint> = Array(n).fill(0n);
-let nextGrid: Array<bigint> = Array(n).fill(0n);
+function getInterval(): number {
+    return Telemetry.entries["conways/interval"];
+}
+
+createGrid();
 
 
 function randomBigIntFromRNG(n: number): bigint {
@@ -44,6 +58,7 @@ function randomBigIntFromRNG(n: number): bigint {
 }
 
 export function initGrid() {
+    createGrid();
     for (let i = 0; i < grid.length; i++) {
         grid[i] = randomBigIntFromRNG(cols) & randomBigIntFromRNG(cols);
     }
@@ -120,7 +135,7 @@ export function updateGridIfTime() {
     if (prevTime === -1) prevTime = Date.now();
     let curTime = Date.now();
     let deltaTime = curTime - prevTime;
-    if (deltaTime > interval) {
+    if (deltaTime > getInterval()) {
         prevTime = curTime;
         updateGrid();
     } 
@@ -130,7 +145,7 @@ export function drawGrid(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = secondaryColor;
     ctx.fillStyle = primaryColor;
-    ctx.lineWidth = 30 / n;
+    ctx.lineWidth = 3 / n;
     let cellWidth = window.innerHeight / n;
     for (let i = 0; i < n; i++) {
         for (let j = 0; j < cols; j++) {
