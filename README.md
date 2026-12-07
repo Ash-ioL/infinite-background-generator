@@ -1,8 +1,8 @@
-# Infinite Background Generator
+# Lattice
 
-An procedural infinite random background generator using HTML Canvas. Note - I've been working on this for a while and I have to change the name now because it's now a lot more than an infinite background generator
+Lattice is a custom-built procedural generation and algorithm visualization playground. These include mazes, procedural generation, Mandelbrot traversal, and much more. Dive in and explore!
 
-**Deployed at:** [ash-iol.github.io/infinite-background-generator/](https://ash-iol.github.io/infinite-background-generator/)
+**Deployed at:** [ash-iol.github.io/infinite-background-generator/](https://ash-iol.github.io/lattice/)
 
 ## Desc
 
