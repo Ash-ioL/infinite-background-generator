@@ -1,12 +1,18 @@
 import { DrawUtil } from "./util.js";
 import { ctx, canvas, currentBackgroundMode, currentCursorMode, resetBackground } from "./main.js";
 import { BackgroundMode, CursorMode, setCurrentModes } from "./main.js";
-import { drawBackground, initBackground } from "./background.js";
+import { drawBackground, initBackground, updateInputSeed } from "./background.js";
 import { drawCursor, initCursor } from "./cursor.js";
 import { resetForeverEvent, resetMouseEvents, resetKeyboardEvents } from "./events.js";
 
 let sidePanel = document.getElementById("side-panel")
 let arrow = document.getElementById("arrow");
+let seedInput: HTMLInputElement = document.getElementById("seed-input") as HTMLInputElement;
+
+seedInput!.addEventListener("input", () => {
+    updateInputSeed(Number(seedInput!.value));
+    resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);
+});
 
 arrow!.addEventListener("click", () => {
     sidePanel!.classList.toggle("out");

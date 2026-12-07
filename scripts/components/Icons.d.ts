@@ -16,6 +16,11 @@ export declare class Icons {
     static getC(): string;
     static getLClick(): string;
     static getV(): string;
+    static getBackTick(): string;
+    static getUp(): string;
+    static getDown(): string;
+    static getLeft(): string;
+    static getRight(): string;
     static getControl(icon: string, action: string): HTMLDivElement;
     static addMetric(key: string, value: Supplier<string>): HTMLDivElement;
     static clearControls(): void;

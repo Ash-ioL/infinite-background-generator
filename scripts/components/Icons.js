@@ -41,6 +41,21 @@ export class Icons {
     static getV() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="V" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M24 22l8 19 8-19" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
     }
+    static getBackTick() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Backtick" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M29 22l6 6" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getUp() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Up-arrow" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M32 41V22m-7 7 7-7 7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getDown() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Down-arrow" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M32 22v19m-7-7 7 7 7-7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getLeft() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Left-arrow" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M41.5 31.5h-19m7-7-7 7 7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
+    static getRight() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Right-arrow" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M22.5 31.5h19m-7-7 7 7-7 7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
     static getControl(icon, action) {
         let div = document.createElement("div");
         div.classList.add("control");

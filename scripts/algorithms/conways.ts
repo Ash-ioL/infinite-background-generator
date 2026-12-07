@@ -1,4 +1,4 @@
-import { RNG } from "../util.js";
+import { MouseUtil, RNG } from "../util.js";
 import { Telemetry } from "../telemetryManager.js";
 
 let isLoading = false;
@@ -170,16 +170,30 @@ export function updateGridIfTime() {
 export function drawGrid(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, primaryColor = "white",  secondaryColor = "white") {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = secondaryColor;
-    ctx.fillStyle = primaryColor;
+    
     ctx.lineWidth = 3 / n;
     let cellWidth = window.innerHeight / n;
     for (let i = 0; i < n; i++) {
         for (let j = 0; j < cols; j++) {
+            let x = MouseUtil.x();
+            let y = MouseUtil.y();
             let mask: bigint = 2n ** BigInt(j);
+            ctx.fillStyle = primaryColor;
+
+            if (Telemetry.entries["conways/paused"] && x && y && x < j * cellWidth + cellWidth && x > j * cellWidth && y < i * cellWidth + cellWidth && y > i * cellWidth) {
+                ctx.fillStyle = secondaryColor;
+
+                if (!(BigInt(grid[i]!) & mask)) {
+                    ctx.fillRect(j * cellWidth, i * cellWidth, cellWidth, cellWidth);
+                }
+            }
+
             ctx.strokeRect(j * cellWidth, i * cellWidth, cellWidth, cellWidth);
             if (BigInt(grid[i]!) & mask) {
                 ctx.fillRect(j * cellWidth, i * cellWidth, cellWidth, cellWidth);
             } 
+
+            
         }
     }
 }
