@@ -27,8 +27,6 @@ seedInput!.addEventListener("input", () => {
     resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);
 });
 
-for mazes show the final path for bridson add grid size
-
 arrow!.addEventListener("click", () => {
     sidePanel!.classList.toggle("out");
 });
