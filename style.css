@@ -471,3 +471,17 @@ div.radio-group div.selections {
         }
     }
 }
+
+#seed-input {
+    height: 20px;
+    margin: 5px 0;
+    accent-color: #765cff;
+    appearance: none;
+    color: white;
+    background-color: rgba(21, 21, 21, 1);
+    width: 80%;    
+    border: none;
+    outline: none;
+    padding: 10px 12px;
+    border-radius: 600000px;
+}

@@ -10,9 +10,24 @@ let arrow = document.getElementById("arrow");
 let seedInput: HTMLInputElement = document.getElementById("seed-input") as HTMLInputElement;
 
 seedInput!.addEventListener("input", () => {
+    if (seedInput!.value === "" || seedInput!.value === "-") {
+        return;
+    }
+
+    let val = Number(seedInput!.value);
+    if (val > 2147483646) {
+        seedInput!.value = "2147483646";
+        return;
+    } else if (val < -1) {
+        seedInput!.value = "-1";
+        return;
+    }
+
     updateInputSeed(Number(seedInput!.value));
     resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);
 });
+
+for mazes show the final path for bridson add grid size
 
 arrow!.addEventListener("click", () => {
     sidePanel!.classList.toggle("out");

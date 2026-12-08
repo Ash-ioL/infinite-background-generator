@@ -292,7 +292,7 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addControl(Icons.getControl(Icons.getA(), "Interval -(x)"));
         Icons.addControl(Icons.getControl(Icons.getD(), "Interval +(x)"));
         Icons.addControl(Icons.getControl(Icons.get1(), "Pause/Resume"));
-        Icons.addControl(Icons.getControl(Icons.getLClick(), "Toggle Cell (WIP) (Paused & Cursor=Pointer)"));
+        Icons.addControl(Icons.getControl(Icons.getLClick(), "Toggle Cell (Paused & Cursor=Pointer)"));
         Icons.addControl(Icons.getControl(Icons.getC(), "Copy Grid (Paused)"));
         Icons.addControl(Icons.getControl(Icons.getV(), "Paste Grid (Paused)"));
         Icons.addControl(Icons.getControl(Icons.getB(), "Clear Grid (Paused)"));
@@ -337,9 +337,11 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["conways/interval"] -= 5;
                     else if (size < 200)
                         Telemetry.entries["conways/interval"] -= 10;
-                    else
+                    else if (size < 1000)
                         Telemetry.entries["conways/interval"] -= 20;
-                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                    else
+                        Telemetry.entries["conways/interval"] -= 50;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
                 }
                 else if (key === "d") {
                     let size = Telemetry.entries["conways/interval"];
@@ -349,9 +351,11 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["conways/interval"] += 5;
                     else if (size < 200)
                         Telemetry.entries["conways/interval"] += 10;
-                    else
+                    else if (size < 1000)
                         Telemetry.entries["conways/interval"] += 20;
-                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                    else
+                        Telemetry.entries["conways/interval"] += 50;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
                 }
                 else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];

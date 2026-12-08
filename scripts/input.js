@@ -8,6 +8,16 @@ let sidePanel = document.getElementById("side-panel");
 let arrow = document.getElementById("arrow");
 let seedInput = document.getElementById("seed-input");
 seedInput.addEventListener("input", () => {
+    if (seedInput.value === "" || seedInput.value === "-") {
+        return;
+    }
+    let val = Number(seedInput.value);
+    if (val > 2147483646) {
+        seedInput.value = "2147483646";
+    }
+    else if (val < -1) {
+        seedInput.value = "-1";
+    }
     updateInputSeed(Number(seedInput.value));
     resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);
 });

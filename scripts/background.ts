@@ -450,7 +450,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         Icons.addControl(
             Icons.getControl(
                 Icons.getLClick(),
-                "Toggle Cell (WIP) (Paused & Cursor=Pointer)"
+                "Toggle Cell (Paused & Cursor=Pointer)"
             )
         )
         Icons.addControl(
@@ -503,15 +503,17 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     if (size < 15) Telemetry.entries["conways/interval"] -= 1;
                     else if (size < 80) Telemetry.entries["conways/interval"] -= 5;
                     else if (size < 200) Telemetry.entries["conways/interval"] -= 10;
-                    else Telemetry.entries["conways/interval"] -= 20;
-                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                    else if (size < 1000) Telemetry.entries["conways/interval"] -= 20;
+                    else Telemetry.entries["conways/interval"] -= 50;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
                 } else if (key === "d") {
                     let size = Telemetry.entries["conways/interval"];
                     if (size < 15) Telemetry.entries["conways/interval"] += 1;
                     else if (size < 80) Telemetry.entries["conways/interval"] += 5;
                     else if (size < 200) Telemetry.entries["conways/interval"] += 10;
-                    else Telemetry.entries["conways/interval"] += 20;
-                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(1000, Telemetry.entries["conways/interval"]));
+                    else if (size < 1000) Telemetry.entries["conways/interval"] += 20;
+                    else Telemetry.entries["conways/interval"] += 50;
+                    Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
                 } else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
                 } else if (key === "c") {
